@@ -7,7 +7,6 @@
 
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="License: MIT"></a>
-  <img src="https://img.shields.io/badge/project-PandaMap--Extra-blueviolet" alt="PandaMap-Extra">
   <a href=".opencode/agents/pandamap-extra.md"><img src="https://img.shields.io/badge/AI%20agent-ready-blueviolet" alt="AI agent ready"></a>
   <a href="https://github.com/pritampanda15/PandaMap"><img src="https://img.shields.io/badge/based%20on-PandaMap%204.15.0-informational" alt="Based on PandaMap 4.15.0"></a>
     <a href="https://doi.org/10.5281/zenodo.25570665"><img src="https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25570665-blue" alt="DOI: 10.5281/zenodo.25570665"></a>
