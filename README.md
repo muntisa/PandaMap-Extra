@@ -9,12 +9,13 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="License: MIT"></a>
   <img src="https://img.shields.io/badge/project-PandaMap--Extra-blueviolet" alt="PandaMap-Extra">
   <a href=".opencode/agents/pandamap-extra.md"><img src="https://img.shields.io/badge/AI%20agent-ready-blueviolet" alt="AI agent ready"></a>
-  <img src="https://img.shields.io/badge/based%20on-PandaMap%204.15.0-informational" alt="Based on PandaMap 4.15.0">
+  <a href="https://github.com/pritampanda15/PandaMap"><img src="https://img.shields.io/badge/based%20on-PandaMap%204.15.0-informational" alt="Based on PandaMap 4.15.0"></a>
 </p>
 
-> **PandaMap-Extra** is an extension of **PandaMap v4.15.0** (upstream commit
-> `c0eb87f`). It adds **one-letter residue notation**, a **Vina/GNINA PDBQT
-> reader fix**, **ligand display names taken from the file name**,
+> **PandaMap-Extra** is an extension of
+> [**PandaMap v4.15.0**](https://github.com/pritampanda15/PandaMap) (upstream
+> commit `c0eb87f`). It adds **one-letter residue notation**, a **Vina/GNINA
+> PDBQT reader fix**, **ligand display names taken from the file name**,
 > **automated interpretation summaries** and a **three-ligand sequence-track
 > comparison**. Everything runs with the local `.venv`.
 >
