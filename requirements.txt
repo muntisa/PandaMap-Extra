@@ -1,0 +1,27 @@
+# PandaMap-Extra Python dependencies
+# Tested with Python 3.14 and PandaMap 4.15.0.
+#
+# Install the bundled PandaMap source first (it provides the `pandamap` CLI
+# and its core dependencies):
+#   .venv\Scripts\python.exe -m pip install ".\PandaMap[full]"
+#
+# Then install the pinned dependencies below:
+#   .venv\Scripts\python.exe -m pip install -r requirements.txt
+
+# Core rendering and structure I/O
+numpy==2.5.5
+matplotlib==3.11.2
+biopython==1.89
+requests==2.34.2
+pillow==13.0.0
+
+# "full" extras: rich terminal output and the py3Dmol 3D viewer
+rich==15.0.0
+py3Dmol==3.0.0
+
+# README.md -> README.html preview
+Markdown==3.11.4
+
+# Optional tools (not installed by this file):
+# rdkit   # chemically accurate 2D layouts and --diagrams rdkit
+# dssp    # more accurate solvent accessibility (system package, not pip)

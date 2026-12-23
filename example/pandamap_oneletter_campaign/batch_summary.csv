@@ -1,0 +1,5 @@
+structure,file,status,pose,ligand,ligand_chain,ligand_resnum,n_interactions,n_residues,interaction_score,docking_score,alkyl_pi,hydrogen_bonds,hydrophobic,error
+L1_pose1,L1.pdbqt,ok,1,L1,L,999,5,4,3.13,-8.445,1,1,3,
+L1_pose2,L1.pdbqt,ok,2,L1,L,999,5,4,3.03,-8.218,1,1,3,
+L1_pose3,L1.pdbqt,ok,3,L1,L,999,5,4,3.84,-7.391,1,0,4,
+L1_pose4,L1.pdbqt,ok,4,L1,L,999,3,3,4.43,-7.378,2,0,1,

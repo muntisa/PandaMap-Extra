@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact chord diagram: VDR · L1</title>
+<style>
+  body { margin: 0; background: white; color: black;
+         font: 15px/1.4 "Helvetica Neue", Helvetica, Arial, sans-serif; }
+  main { max-width: 920px; margin: 0 auto; padding: 22px 16px 28px; text-align: center; }
+  h1 { font-size: 21px; font-weight: 600; margin: 0 0 6px; }
+  #chord { width: 100%; max-width: 780px; height: auto; display: block; margin: 0 auto; }
+  #chord text { font-size: 5.20px; font-weight: bold; cursor: default; transition: opacity .16s ease; }
+  .chord, .node { transition: opacity .16s ease, fill-opacity .16s ease; cursor: pointer; }
+  #chord.anim .chord.live { fill-opacity: .88 !important; stroke-width: .45; }
+  #chord.anim .chord.trail { fill-opacity: .24 !important; stroke-width: .2; }
+  #chord.anim .chord.idle { fill-opacity: .045 !important; stroke-opacity: .08; }
+  #chord.anim.no-ghost .chord.idle { fill-opacity: 0 !important; stroke-opacity: 0; pointer-events: none; }
+  #chord.anim .node.dim { opacity: .24; }
+  #chord.anim .label.dim { opacity: .34; }
+  #chord.focus .chord { opacity: .07; }
+  #chord.focus .node, #chord.focus .label { opacity: .28; }
+  #chord.focus .on { opacity: 1 !important; }
+  #chord.focus .chord.on { fill-opacity: .92 !important; }
+  .chord.off { display: none !important; }
+  #player { max-width: 780px; margin: 8px auto 12px; padding: 10px 14px 12px;
+             background: #f6f8fa; border: 1px solid #dee2e6; border-radius: 12px; }
+  .player-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+                 gap: 8px; margin-bottom: 8px; }
+  .mode-group, .transport { display: flex; align-items: center; gap: 5px; }
+  #player button, #player select { font: inherit; font-size: 12.5px; color: black;
+      background: transparent; border: 1px solid #dee2e6; border-radius: 8px;
+      padding: 4px 10px; cursor: pointer; }
+  #player button.active, #player button.primary { background: #00A087; color: #fff;
+      border-color: #00A087; font-weight: 600; }
+  #player .toggle { font-size: 12.5px; color: #868e96; display: flex; align-items: center;
+      gap: 4px; margin-left: 4px; cursor: pointer; user-select: none; }
+  #hud { font-size: 12.5px; font-weight: 600; color: black; font-variant-numeric: tabular-nums; }
+  #spark-wrap { position: relative; width: 100%; height: 54px; cursor: ew-resize; user-select: none; }
+  #spark { width: 100%; height: 100%; display: block; }
+  #scrubber { width: 100%; margin: 4px 0 0; accent-color: #00A087; cursor: pointer; }
+  #legend { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin: 8px 0; }
+  #legend button, #tools button { font: inherit; font-size: 13px; color: black;
+      background: transparent; border: 1px solid #868e96; border-radius: 14px;
+      padding: 3px 10px; cursor: pointer; }
+  #legend button span { display: inline-block; width: 10px; height: 10px;
+      border-radius: 50%; margin-right: 6px; }
+  #legend button.hidden { opacity: .35; text-decoration: line-through; }
+  #legend small { color: #868e96; }
+  #tools { margin-top: 10px; display: flex; gap: 8px; justify-content: center; }
+  p { color: #868e96; font-size: 13px; margin: 6px 0; }
+  #tip { position: fixed; display: none; pointer-events: none; max-width: 360px;
+         background: black; color: white; padding: 6px 9px; border-radius: 6px;
+         font-size: 13px; text-align: left; z-index: 20; }
+</style></head>
+<body><main>
+<h1>Contact chord diagram: VDR · L1</h1>
+<svg id="chord" xmlns="http://www.w3.org/2000/svg" viewBox="-160.0 -160.0 320.0 320.0"
+     role="img" aria-label="Contact chord diagram: VDR · L1"><rect x="-160.0" y="-160.0" width="320.0" height="320.0"
+     fill="white"/><path id="c0" class="chord t-hydrophobic n2 n3" d="M-10.45,99.45L-12.85,99.17L-15.25,98.83L-17.63,98.43L-20.01,97.98L-22.37,97.47L-24.72,96.90L-27.05,96.27L-29.37,95.59L-31.68,94.85L-33.96,94.06L-36.22,93.21L-38.47,92.31L-40.69,91.35L-42.88,90.34L-45.05,89.28L-47.20,88.16L-49.32,86.99L-51.40,85.78L-53.46,84.51L-55.49,83.19L-57.49,81.83L-59.45,80.41L-61.37,78.95L-61.37,78.95L-57.14,73.69L-52.90,68.80L-48.65,64.29L-44.40,60.14L-40.14,56.37L-35.88,52.96L-31.61,49.93L-27.34,47.27L-23.06,44.98L-18.77,43.06L-14.48,41.51L-10.19,40.33L-5.88,39.53L-1.58,39.09L2.74,39.03L7.05,39.33L11.38,40.01L15.71,41.06L20.04,42.48L24.38,44.27L28.73,46.44L33.08,48.97L37.43,51.87L41.80,55.15L46.16,58.80L50.54,62.81L54.91,67.20L59.30,71.96L63.69,77.10L63.69,77.10L61.70,78.69L59.68,80.24L57.62,81.73L55.52,83.17L53.38,84.56L51.21,85.89L49.01,87.17L46.77,88.39L44.51,89.55L42.21,90.65L39.89,91.70L37.54,92.69L35.17,93.61L32.77,94.48L30.36,95.28L27.92,96.02L25.47,96.70L23.00,97.32L20.51,97.87L18.01,98.36L15.50,98.79L12.98,99.15L10.45,99.45L10.45,99.45L9.73,92.83L9.01,86.68L8.29,81.00L7.57,75.80L6.85,71.07L6.13,66.81L5.41,63.03L4.69,59.72L3.96,56.88L3.24,54.52L2.52,52.62L1.80,51.20L1.08,50.26L0.36,49.79L-0.36,49.79L-1.08,50.26L-1.80,51.20L-2.52,52.62L-3.24,54.52L-3.96,56.88L-4.69,59.72L-5.41,63.03L-6.13,66.81L-6.85,71.07L-7.57,75.80L-8.29,81.00L-9.01,86.68L-9.73,92.83L-10.45,99.45Z" fill="#868e96" stroke="#868e96" stroke-width="0.2" fill-opacity="0.62" data-base="0.62" data-tip="L1 C12 – L393 CD2 · Hydrophobic · 3.11 Å" data-focus="#c0,.n2.node,.n3.node,.n2.label,.n3.label"/><path id="c1" class="chord t-hydrophobic n2 n4" d="M-61.37,78.95L-63.26,77.44L-65.12,75.89L-66.93,74.30L-68.71,72.66L-70.45,70.97L-72.14,69.25L-73.79,67.49L-75.40,65.68L-76.97,63.84L-78.49,61.96L-79.97,60.05L-81.39,58.10L-82.77,56.11L-84.11,54.09L-85.39,52.04L-86.62,49.96L-87.81,47.86L-88.94,45.72L-90.02,43.56L-91.04,41.37L-92.02,39.15L-92.94,36.92L-93.80,34.66L-93.80,34.66L-87.43,32.19L-81.26,29.57L-75.29,26.80L-69.51,23.87L-63.93,20.78L-58.55,17.54L-53.37,14.15L-48.39,10.61L-43.61,6.91L-39.02,3.05L-34.63,-0.96L-30.44,-5.12L-26.45,-9.43L-22.66,-13.90L-19.06,-18.53L-15.67,-23.31L-12.47,-28.24L-9.47,-33.33L-6.67,-38.57L-4.06,-43.96L-1.66,-49.51L0.55,-55.22L2.56,-61.07L4.37,-67.08L5.98,-73.25L7.40,-79.57L8.61,-86.04L9.63,-92.67L10.45,-99.45L10.45,-99.45L12.98,-99.15L15.50,-98.79L18.01,-98.36L20.51,-97.87L23.00,-97.32L25.47,-96.70L27.92,-96.02L30.36,-95.28L32.77,-94.48L35.17,-93.61L37.54,-92.69L39.89,-91.70L42.21,-90.65L44.51,-89.55L46.77,-88.39L49.01,-87.17L51.21,-85.89L53.38,-84.56L55.52,-83.17L57.62,-81.73L59.68,-80.24L61.70,-78.69L63.69,-77.10L63.69,-77.10L59.30,-71.78L54.91,-66.45L50.54,-61.13L46.16,-55.79L41.80,-50.46L37.43,-45.11L33.08,-39.77L28.73,-34.42L24.38,-29.06L20.04,-23.71L15.71,-18.34L11.38,-12.97L7.05,-7.60L2.74,-2.23L-1.58,3.15L-5.88,8.54L-10.19,13.93L-14.48,19.32L-18.77,24.72L-23.06,30.13L-27.34,35.53L-31.61,40.94L-35.88,46.36L-40.14,51.78L-44.40,57.21L-48.65,62.64L-52.90,68.07L-57.14,73.51L-61.37,78.95Z" fill="#868e96" stroke="#868e96" stroke-width="0.2" fill-opacity="0.62" data-base="0.62" data-tip="L1 C12 – P312 CB · Hydrophobic · 3.57 Å" data-focus="#c1,.n2.node,.n4.node,.n2.label,.n4.label"/><path id="c2" class="chord t-hydrophobic n5 n6" d="M-96.28,-27.03L-95.56,-29.47L-94.78,-31.89L-93.93,-34.30L-93.03,-36.68L-92.07,-39.03L-91.04,-41.37L-89.96,-43.67L-88.82,-45.95L-87.62,-48.19L-86.36,-50.41L-85.05,-52.59L-83.69,-54.74L-82.27,-56.85L-80.79,-58.93L-79.26,-60.97L-77.69,-62.97L-76.06,-64.93L-74.38,-66.84L-72.65,-68.71L-70.88,-70.54L-69.06,-72.32L-67.20,-74.06L-65.29,-75.75L-65.29,-75.75L-60.75,-70.64L-56.13,-65.78L-51.44,-61.15L-46.68,-56.77L-41.84,-52.62L-36.92,-48.71L-31.93,-45.05L-26.87,-41.62L-21.73,-38.43L-16.51,-35.49L-11.22,-32.78L-5.86,-30.31L-0.42,-28.08L5.10,-26.09L10.69,-24.34L16.35,-22.83L22.09,-21.56L27.91,-20.53L33.80,-19.74L39.76,-19.19L45.80,-18.88L51.92,-18.80L58.11,-18.97L64.37,-19.38L70.71,-20.02L77.13,-20.91L83.62,-22.03L90.18,-23.40L96.82,-25.00L96.82,-25.00L97.40,-22.66L97.92,-20.30L98.38,-17.92L98.79,-15.54L99.13,-13.15L99.42,-10.75L99.65,-8.34L99.82,-5.93L99.94,-3.51L99.99,-1.10L99.99,1.32L99.93,3.74L99.81,6.15L99.63,8.56L99.40,10.97L99.10,13.37L98.75,15.76L98.34,18.14L97.87,20.52L97.35,22.88L96.77,25.22L96.13,27.55L95.43,29.87L95.43,29.87L88.85,27.81L82.27,25.76L75.68,23.72L69.09,21.68L62.50,19.66L55.91,17.63L49.31,15.62L42.72,13.61L36.12,11.60L29.52,9.61L22.91,7.62L16.31,5.64L9.70,3.66L3.09,1.69L-3.52,-0.27L-10.13,-2.22L-16.74,-4.17L-23.36,-6.11L-29.98,-8.05L-36.60,-9.98L-43.22,-11.90L-49.85,-13.81L-56.48,-15.72L-63.10,-17.62L-69.74,-19.52L-76.37,-21.40L-83.00,-23.29L-89.64,-25.16L-96.28,-27.03Z" fill="#868e96" stroke="#868e96" stroke-width="0.2" fill-opacity="0.62" data-base="0.62" data-tip="L1 C22 – F316 CA · Hydrophobic · 3.46 Å" data-focus="#c2,.n5.node,.n6.node,.n5.label,.n6.label"/><path id="c3" class="chord t-alkyl_pi n7 n6" d="M-94.51,32.69L-95.31,30.27L-96.05,27.83L-96.73,25.38L-97.34,22.91L-97.89,20.42L-98.38,17.92L-98.81,15.41L-99.17,12.89L-99.46,10.36L-99.69,7.83L-99.86,5.29L-99.96,2.74L-100.00,0.19L-99.97,-2.35L-99.88,-4.90L-99.72,-7.44L-99.50,-9.98L-99.21,-12.51L-98.86,-15.03L-98.45,-17.54L-97.97,-20.04L-97.43,-22.53L-96.82,-25.00L-96.82,-25.00L-90.15,-23.27L-83.48,-21.53L-76.81,-19.78L-70.14,-18.01L-63.48,-16.24L-56.82,-14.45L-50.16,-12.65L-43.51,-10.84L-36.86,-9.02L-30.21,-7.18L-23.57,-5.34L-16.93,-3.48L-10.30,-1.61L-3.66,0.27L2.97,2.16L9.59,4.07L16.22,5.98L22.84,7.91L29.45,9.85L36.07,11.80L42.68,13.76L49.28,15.73L55.88,17.72L62.48,19.72L69.08,21.72L75.67,23.74L82.26,25.77L88.85,27.82L95.43,29.87L95.43,29.87L94.68,32.17L93.88,34.45L93.02,36.71L92.10,38.95L91.14,41.16L90.11,43.35L89.04,45.52L87.91,47.66L86.74,49.77L85.51,51.85L84.23,53.90L82.90,55.92L81.53,57.91L80.10,59.86L78.63,61.78L77.11,63.67L75.55,65.51L73.95,67.32L72.30,69.09L70.61,70.81L68.87,72.50L67.10,74.14L65.29,75.75L65.29,75.75L60.75,70.65L56.14,65.81L51.47,61.23L46.72,56.91L41.91,52.85L37.02,49.04L32.07,45.50L27.04,42.21L21.95,39.17L16.79,36.40L11.56,33.88L6.25,31.63L0.88,29.63L-4.56,27.88L-10.07,26.40L-15.65,25.17L-21.30,24.20L-27.02,23.49L-32.80,23.04L-38.66,22.84L-44.59,22.91L-50.58,23.23L-56.65,23.80L-62.79,24.64L-68.99,25.73L-75.27,27.09L-81.61,28.70L-88.02,30.56L-94.51,32.69Z" fill="#4c7fb0" stroke="#4c7fb0" stroke-width="0.2" fill-opacity="0.62" data-base="0.62" data-tip="L1 ring – F316 CD1 · Alkyl–π · 4.23 Å" data-focus="#c3,.n7.node,.n6.node,.n7.label,.n6.label"/><path id="c4" class="chord t-hydrogen_bonds n0 n1" d="M-63.69,-77.10L-61.70,-78.69L-59.68,-80.24L-57.62,-81.73L-55.52,-83.17L-53.38,-84.56L-51.21,-85.89L-49.01,-87.17L-46.77,-88.39L-44.51,-89.55L-42.21,-90.65L-39.89,-91.70L-37.54,-92.69L-35.17,-93.61L-32.77,-94.48L-30.36,-95.28L-27.92,-96.02L-25.47,-96.70L-23.00,-97.32L-20.51,-97.87L-18.01,-98.36L-15.50,-98.79L-12.98,-99.15L-10.45,-99.45L-10.45,-99.45L-9.67,-92.80L-8.75,-86.57L-7.70,-80.75L-6.53,-75.35L-5.22,-70.37L-3.78,-65.80L-2.21,-61.65L-0.51,-57.91L1.32,-54.60L3.28,-51.70L5.37,-49.21L7.59,-47.15L9.94,-45.49L12.42,-44.26L15.03,-43.44L17.77,-43.04L20.65,-43.06L23.65,-43.49L26.78,-44.34L30.05,-45.60L33.44,-47.29L36.97,-49.39L40.62,-51.90L44.41,-54.83L48.32,-58.18L52.37,-61.95L56.54,-66.13L60.85,-70.73L65.29,-75.75L65.29,-75.75L67.20,-74.06L69.06,-72.32L70.88,-70.54L72.65,-68.71L74.38,-66.84L76.06,-64.93L77.69,-62.97L79.26,-60.97L80.79,-58.93L82.27,-56.85L83.69,-54.74L85.05,-52.59L86.36,-50.41L87.62,-48.19L88.82,-45.95L89.96,-43.67L91.04,-41.37L92.07,-39.03L93.03,-36.68L93.93,-34.30L94.78,-31.89L95.56,-29.47L96.28,-27.03L96.28,-27.03L89.68,-25.29L83.15,-23.79L76.71,-22.55L70.34,-21.55L64.05,-20.80L57.83,-20.30L51.70,-20.05L45.64,-20.04L39.66,-20.28L33.75,-20.77L27.93,-21.50L22.18,-22.49L16.51,-23.72L10.92,-25.20L5.40,-26.92L-0.04,-28.90L-5.40,-31.12L-10.68,-33.59L-15.89,-36.31L-21.02,-39.27L-26.07,-42.48L-31.04,-45.94L-35.94,-49.65L-40.76,-53.61L-45.50,-57.81L-50.16,-62.26L-54.75,-66.96L-59.26,-71.90L-63.69,-77.10Z" fill="#1a8f3c" stroke="#1a8f3c" stroke-width="0.2" fill-opacity="0.62" data-base="0.62" data-tip="L1 O – K315 NZ · Hydrogen bond · 3.13 Å" data-focus="#c4,.n0.node,.n1.node,.n0.label,.n1.label"/><path d="M-11.50,109.40L-25.31,107.05L-38.72,102.96L-51.49,97.20L-63.43,89.87L-74.35,81.07L-84.05,70.96L-92.39,59.70L-99.23,47.47L-104.46,34.47L-107.99,20.91L-109.78,7.01L-109.78,-7.01L-107.99,-20.91L-104.46,-34.47L-99.23,-47.47L-92.39,-59.70L-84.05,-70.96L-74.35,-81.07L-63.43,-89.87L-51.49,-97.20L-38.72,-102.96L-25.31,-107.05L-11.50,-109.40L-11.86,-112.88L-26.12,-110.45L-39.95,-106.24L-53.13,-100.30L-65.45,-92.73L-76.71,-83.65L-86.72,-73.22L-95.33,-61.60L-102.39,-48.98L-107.78,-35.56L-111.43,-21.57L-113.27,-7.23L-113.27,7.23L-111.43,21.57L-107.78,35.56L-102.39,48.98L-95.33,61.60L-86.72,73.22L-76.71,83.65L-65.45,92.73L-53.13,100.30L-39.95,106.24L-26.12,110.45L-11.86,112.88Z" fill="#343a40"><title>Ligand L1</title></path><path d="M11.50,-109.40L25.31,-107.05L38.72,-102.96L51.49,-97.20L63.43,-89.87L74.35,-81.07L84.05,-70.96L92.39,-59.70L99.23,-47.47L104.46,-34.47L107.99,-20.91L109.78,-7.01L109.78,7.01L107.99,20.91L104.46,34.47L99.23,47.47L92.39,59.70L84.05,70.96L74.35,81.07L63.43,89.87L51.49,97.20L38.72,102.96L25.31,107.05L11.50,109.40L11.86,112.88L26.12,110.45L39.95,106.24L53.13,100.30L65.45,92.73L76.71,83.65L86.72,73.22L95.33,61.60L102.39,48.98L107.78,35.56L111.43,21.57L113.27,7.23L113.27,-7.23L111.43,-21.57L107.78,-35.56L102.39,-48.98L95.33,-61.60L86.72,-73.22L76.71,-83.65L65.45,-92.73L53.13,-100.30L39.95,-106.24L26.12,-110.45L11.86,-112.88Z" fill="#4c6ef5"><title>Chain A</title></path><path class="node n2" d="M-10.45,99.45L-15.25,98.83L-20.01,97.98L-24.72,96.90L-29.37,95.59L-33.96,94.06L-38.47,92.31L-42.88,90.34L-47.20,88.16L-51.40,85.78L-55.49,83.19L-59.45,80.41L-63.26,77.44L-66.93,74.30L-70.45,70.97L-73.79,67.49L-76.97,63.84L-79.97,60.05L-82.77,56.11L-85.39,52.04L-87.81,47.86L-90.02,43.56L-92.02,39.15L-93.80,34.66L-100.37,37.09L-98.46,41.89L-96.32,46.60L-93.95,51.21L-91.37,55.69L-88.57,60.04L-85.56,64.25L-82.36,68.31L-78.96,72.21L-75.38,75.94L-71.62,79.50L-67.69,82.87L-63.61,86.04L-59.38,89.01L-55.00,91.78L-50.50,94.33L-45.88,96.66L-41.16,98.77L-36.34,100.64L-31.43,102.28L-26.45,103.68L-21.41,104.84L-16.31,105.75L-11.18,106.41Z" fill="#868e96" stroke="white" stroke-width="0.4" data-tip="L1 C12: 2 contacts (Hydrophobic)" data-focus=".n2,.n3.node,.n3.label,.n4.node,.n4.label"/><text class="label n2" x="-73.03" y="93.95" transform="rotate(-412.14 -73.03 93.95)" text-anchor="end" dominant-baseline="central" fill="#212529" data-tip="L1 C12: 2 contacts (Hydrophobic)" data-focus=".n2,.n3.node,.n3.label,.n4.node,.n4.label">C12</text><path class="node n7" d="M-94.51,32.69L-95.31,30.27L-96.05,27.83L-96.73,25.38L-97.34,22.91L-97.89,20.42L-98.38,17.92L-98.81,15.41L-99.17,12.89L-99.46,10.36L-99.69,7.83L-99.86,5.29L-99.96,2.74L-100.00,0.19L-99.97,-2.35L-99.88,-4.90L-99.72,-7.44L-99.50,-9.98L-99.21,-12.51L-98.86,-15.03L-98.45,-17.54L-97.97,-20.04L-97.43,-22.53L-96.82,-25.00L-103.60,-26.75L-104.25,-24.11L-104.83,-21.45L-105.34,-18.77L-105.78,-16.08L-106.16,-13.38L-106.47,-10.67L-106.70,-7.96L-106.87,-5.24L-106.97,-2.52L-107.00,0.21L-106.96,2.93L-106.85,5.66L-106.67,8.37L-106.42,11.09L-106.11,13.79L-105.72,16.49L-105.27,19.18L-104.74,21.85L-104.15,24.51L-103.50,27.16L-102.77,29.78L-101.98,32.39L-101.12,34.98Z" fill="#868e96" stroke="white" stroke-width="0.4" data-tip="L1 ring C21·C22·C23·C24·C25·C27: 1 contact (Alkyl–π)" data-focus=".n7,.n6.node,.n6.label"/><text class="label n7" x="-118.90" y="4.78" transform="rotate(-362.30 -118.90 4.78)" text-anchor="end" dominant-baseline="central" fill="#212529" data-tip="L1 ring C21·C22·C23·C24·C25·C27: 1 contact (Alkyl–π)" data-focus=".n7,.n6.node,.n6.label">Ring 1</text><path class="node n5" d="M-96.28,-27.03L-95.56,-29.47L-94.78,-31.89L-93.93,-34.30L-93.03,-36.68L-92.07,-39.03L-91.04,-41.37L-89.96,-43.67L-88.82,-45.95L-87.62,-48.19L-86.36,-50.41L-85.05,-52.59L-83.69,-54.74L-82.27,-56.85L-80.79,-58.93L-79.26,-60.97L-77.69,-62.97L-76.06,-64.93L-74.38,-66.84L-72.65,-68.71L-70.88,-70.54L-69.06,-72.32L-67.20,-74.06L-65.29,-75.75L-69.86,-81.05L-71.90,-79.24L-73.90,-77.39L-75.84,-75.48L-77.74,-73.52L-79.59,-71.52L-81.38,-69.47L-83.12,-67.38L-84.81,-65.24L-86.45,-63.06L-88.02,-60.83L-89.54,-58.57L-91.01,-56.27L-92.41,-53.94L-93.75,-51.57L-95.04,-49.16L-96.26,-46.73L-97.42,-44.26L-98.51,-41.77L-99.54,-39.24L-100.51,-36.70L-101.41,-34.13L-102.25,-31.53L-103.02,-28.92Z" fill="#868e96" stroke="white" stroke-width="0.4" data-tip="L1 C22: 1 contact (Hydrophobic)" data-focus=".n5,.n6.node,.n6.label"/><text class="label n5" x="-100.41" y="-63.87" transform="rotate(-327.54 -100.41 -63.87)" text-anchor="end" dominant-baseline="central" fill="#212529" data-tip="L1 C22: 1 contact (Hydrophobic)" data-focus=".n5,.n6.node,.n6.label">C22</text><path class="node n0" d="M-63.69,-77.10L-61.70,-78.69L-59.68,-80.24L-57.62,-81.73L-55.52,-83.17L-53.38,-84.56L-51.21,-85.89L-49.01,-87.17L-46.77,-88.39L-44.51,-89.55L-42.21,-90.65L-39.89,-91.70L-37.54,-92.69L-35.17,-93.61L-32.77,-94.48L-30.36,-95.28L-27.92,-96.02L-25.47,-96.70L-23.00,-97.32L-20.51,-97.87L-18.01,-98.36L-15.50,-98.79L-12.98,-99.15L-10.45,-99.45L-11.18,-106.41L-13.89,-106.09L-16.59,-105.71L-19.27,-105.25L-21.95,-104.72L-24.61,-104.13L-27.25,-103.47L-29.88,-102.74L-32.48,-101.95L-35.07,-101.09L-37.63,-100.16L-40.17,-99.17L-42.68,-98.12L-45.17,-97.00L-47.62,-95.82L-50.05,-94.57L-52.44,-93.27L-54.80,-91.90L-57.12,-90.48L-59.40,-88.99L-61.65,-87.45L-63.86,-85.85L-66.02,-84.20L-68.15,-82.49Z" fill="#d62828" stroke="white" stroke-width="0.4" data-tip="L1 O: 1 contact (Hydrogen bond)" data-focus=".n0,.n1.node,.n1.label"/><text class="label n0" x="-46.08" y="-109.72" transform="rotate(-292.78 -46.08 -109.72)" text-anchor="end" dominant-baseline="central" fill="#d62828" data-tip="L1 O: 1 contact (Hydrogen bond)" data-focus=".n0,.n1.node,.n1.label">O</text><path class="node n4" d="M10.45,-99.45L12.98,-99.15L15.50,-98.79L18.01,-98.36L20.51,-97.87L23.00,-97.32L25.47,-96.70L27.92,-96.02L30.36,-95.28L32.77,-94.48L35.17,-93.61L37.54,-92.69L39.89,-91.70L42.21,-90.65L44.51,-89.55L46.77,-88.39L49.01,-87.17L51.21,-85.89L53.38,-84.56L55.52,-83.17L57.62,-81.73L59.68,-80.24L61.70,-78.69L63.69,-77.10L68.15,-82.49L66.02,-84.20L63.86,-85.85L61.65,-87.45L59.40,-88.99L57.12,-90.48L54.80,-91.90L52.44,-93.27L50.05,-94.57L47.62,-95.82L45.17,-97.00L42.68,-98.12L40.17,-99.17L37.63,-100.16L35.07,-101.09L32.48,-101.95L29.88,-102.74L27.25,-103.47L24.61,-104.13L21.95,-104.72L19.27,-105.25L16.59,-105.71L13.89,-106.09L11.18,-106.41Z" fill="#5c940d" stroke="white" stroke-width="0.4" data-tip="P312 A: 1 contact (Hydrophobic)" data-focus=".n4,.n2.node,.n2.label"/><text class="label n4" x="46.08" y="-109.72" transform="rotate(-67.22 46.08 -109.72)" text-anchor="start" dominant-baseline="central" fill="#212529" data-tip="P312 A: 1 contact (Hydrophobic)" data-focus=".n4,.n2.node,.n2.label">P312</text><path class="node n1" d="M65.29,-75.75L67.20,-74.06L69.06,-72.32L70.88,-70.54L72.65,-68.71L74.38,-66.84L76.06,-64.93L77.69,-62.97L79.26,-60.97L80.79,-58.93L82.27,-56.85L83.69,-54.74L85.05,-52.59L86.36,-50.41L87.62,-48.19L88.82,-45.95L89.96,-43.67L91.04,-41.37L92.07,-39.03L93.03,-36.68L93.93,-34.30L94.78,-31.89L95.56,-29.47L96.28,-27.03L103.02,-28.92L102.25,-31.53L101.41,-34.13L100.51,-36.70L99.54,-39.24L98.51,-41.77L97.42,-44.26L96.26,-46.73L95.04,-49.16L93.75,-51.57L92.41,-53.94L91.01,-56.27L89.54,-58.57L88.02,-60.83L86.45,-63.06L84.81,-65.24L83.12,-67.38L81.38,-69.47L79.59,-71.52L77.74,-73.52L75.84,-75.48L73.90,-77.39L71.90,-79.24L69.86,-81.05Z" fill="#5f3dc4" stroke="white" stroke-width="0.4" data-tip="K315 A: 1 contact (Hydrogen bond)" data-focus=".n1,.n0.node,.n0.label"/><text class="label n1" x="100.41" y="-63.87" transform="rotate(-32.46 100.41 -63.87)" text-anchor="start" dominant-baseline="central" fill="#212529" data-tip="K315 A: 1 contact (Hydrogen bond)" data-focus=".n1,.n0.node,.n0.label">K315</text><path class="node n6" d="M96.82,-25.00L97.92,-20.30L98.79,-15.54L99.42,-10.75L99.82,-5.93L99.99,-1.10L99.93,3.74L99.63,8.56L99.10,13.37L98.34,18.14L97.35,22.88L96.13,27.55L94.68,32.17L93.02,36.71L91.14,41.16L89.04,45.52L86.74,49.77L84.23,53.90L81.53,57.91L78.63,61.78L75.55,65.51L72.30,69.09L68.87,72.50L65.29,75.75L69.86,81.05L73.70,77.58L77.36,73.92L80.84,70.10L84.13,66.11L87.23,61.96L90.12,57.68L92.81,53.25L95.27,48.70L97.52,44.04L99.53,39.28L101.31,34.42L102.86,29.48L104.16,24.48L105.22,19.41L106.04,14.31L106.61,9.16L106.93,4.00L106.99,-1.17L106.81,-6.34L106.38,-11.50L105.70,-16.63L104.77,-21.72L103.60,-26.75Z" fill="#5c940d" stroke="white" stroke-width="0.4" data-tip="F316 A: 2 contacts (Alkyl–π, Hydrophobic)" data-focus=".n6,.n5.node,.n5.label,.n7.node,.n7.label"/><text class="label n6" x="113.57" y="35.55" transform="rotate(-342.62 113.57 35.55)" text-anchor="start" dominant-baseline="central" fill="#212529" data-tip="F316 A: 2 contacts (Alkyl–π, Hydrophobic)" data-focus=".n6,.n5.node,.n5.label,.n7.node,.n7.label">F316</text><path class="node n3" d="M63.69,77.10L61.70,78.69L59.68,80.24L57.62,81.73L55.52,83.17L53.38,84.56L51.21,85.89L49.01,87.17L46.77,88.39L44.51,89.55L42.21,90.65L39.89,91.70L37.54,92.69L35.17,93.61L32.77,94.48L30.36,95.28L27.92,96.02L25.47,96.70L23.00,97.32L20.51,97.87L18.01,98.36L15.50,98.79L12.98,99.15L10.45,99.45L11.18,106.41L13.89,106.09L16.59,105.71L19.27,105.25L21.95,104.72L24.61,104.13L27.25,103.47L29.88,102.74L32.48,101.95L35.07,101.09L37.63,100.16L40.17,99.17L42.68,98.12L45.17,97.00L47.62,95.82L50.05,94.57L52.44,93.27L54.80,91.90L57.12,90.48L59.40,88.99L61.65,87.45L63.86,85.85L66.02,84.20L68.15,82.49Z" fill="#5c940d" stroke="white" stroke-width="0.4" data-tip="L393 A: 1 contact (Hydrophobic)" data-focus=".n3,.n2.node,.n2.label"/><text class="label n3" x="46.08" y="109.72" transform="rotate(-292.78 46.08 109.72)" text-anchor="start" dominant-baseline="central" fill="#212529" data-tip="L393 A: 1 contact (Hydrophobic)" data-focus=".n3,.n2.node,.n2.label">L393</text></svg>
+
+<div id="legend"><button data-type="hydrogen_bonds"><span style="background:#1a8f3c"></span>Hydrogen bond <small>1</small></button><button data-type="alkyl_pi"><span style="background:#4c7fb0"></span>Alkyl–π <small>1</small></button><button data-type="hydrophobic"><span style="background:#868e96"></span>Hydrophobic <small>3</small></button></div>
+<p>5 contacts between 4 ligand atoms or rings and 4 residues; arc length = number of contacts. Hover an arc or a ribbon; click a legend entry to hide that type.</p>
+<div id="tools"><button id="svg-out">Download SVG</button>
+<button id="png-out">Download PNG</button></div>
+</main>
+<div id="tip"></div>
+<script>
+const svg = document.getElementById('chord'), tip = document.getElementById('tip');
+function clearHover() {
+  svg.classList.remove('focus');
+  svg.querySelectorAll('.on').forEach(e => e.classList.remove('on'));
+  tip.style.display = 'none';
+}
+svg.querySelectorAll('[data-tip]').forEach(el => {
+  el.addEventListener('mouseenter', () => {
+    svg.classList.add('focus');
+    svg.querySelectorAll(el.dataset.focus).forEach(e => e.classList.add('on'));
+  });
+  el.addEventListener('mousemove', ev => {
+    let text = el.dataset.tip;
+    if (svg.classList.contains('anim') && el.classList.contains('chord')) {
+      text += el.classList.contains('live') ? ' · [ACTIVE]' : ' · [inactive]';
+    }
+    tip.textContent = text;
+    tip.style.display = 'block';
+    tip.style.left = Math.min(ev.clientX + 14, innerWidth - tip.offsetWidth - 8) + 'px';
+    tip.style.top = Math.min(ev.clientY + 14, innerHeight - tip.offsetHeight - 8) + 'px';
+  });
+  el.addEventListener('mouseleave', clearHover);
+});
+document.querySelectorAll('#legend button').forEach(b => b.addEventListener('click', () => {
+  b.classList.toggle('hidden');
+  svg.querySelectorAll('.t-' + b.dataset.type).forEach(e => e.classList.toggle('off'));
+}));
+
+const mdEl = document.getElementById('md-data');
+let mdMode = 'occ', mdIdx = 0, mdData = null;
+if (mdEl) {
+  mdData = JSON.parse(mdEl.textContent);
+  const N = mdData.frames.length;
+  const chords = mdData.links.map((_, k) => document.getElementById('c' + k));
+  const nodes = Array.from({length: mdData.nNodes}, (_, i) => svg.querySelector('.node.n' + i));
+  const labels = Array.from({length: mdData.nNodes}, (_, i) => svg.querySelector('.label.n' + i));
+  const scrubber = document.getElementById('scrubber');
+  const hud = document.getElementById('hud');
+  const btnPlay = document.getElementById('btn-play');
+  const btnAnim = document.getElementById('mode-anim');
+  const btnOcc = document.getElementById('mode-occ');
+  const speedSel = document.getElementById('speed');
+  const ghostChk = document.getElementById('ghost');
+  const spark = document.getElementById('spark');
+  let playing = N > 1, lastTick = 0, rafId = 0;
+
+  // Build inline SVG sparkline of total + polar contacts
+  const W = 600, H = 54, pad = 4;
+  const yMax = Math.max(3, ...mdData.total) + 1;
+  const xAt = i => N > 1 ? (i / (N - 1)) * W : W / 2;
+  const yAt = v => H - pad - (v / yMax) * (H - 2 * pad);
+  const ptsTot = mdData.total.map((v, i) => `${xAt(i).toFixed(1)},${yAt(v).toFixed(1)}`).join(' ');
+  const ptsPol = mdData.polar.map((v, i) => `${xAt(i).toFixed(1)},${yAt(v).toFixed(1)}`).join(' ');
+  const area = `0,${H - pad} ${ptsTot} ${W},${H - pad}`;
+  spark.innerHTML =
+    `<polygon points="${area}" fill="#3C5488" fill-opacity="0.14"/>` +
+    `<polyline points="${ptsTot}" fill="none" stroke="#3C5488" stroke-width="1.6"/>` +
+    `<polyline points="${ptsPol}" fill="none" stroke="#00A087" stroke-width="1.6"/>` +
+    `<line id="playhead" x1="0" y1="0" x2="0" y2="${H}" stroke="#E64B35" stroke-width="2"/>` +
+    `<circle id="playdot" cx="0" cy="${yAt(mdData.total[0]).toFixed(1)}" r="3.6" fill="#E64B35"/>`;
+  const playhead = document.getElementById('playhead');
+  const playdot = document.getElementById('playdot');
+
+  function applyFrame(idx) {
+    mdIdx = ((idx % N) + N) % N;
+    scrubber.value = mdIdx;
+    const bits = mdData.frames[mdIdx];
+    const prev = mdIdx > 0 ? mdData.frames[mdIdx - 1] : null;
+    const activeNodes = new Uint8Array(mdData.nNodes);
+    let activeCount = 0;
+    for (let k = 0; k < chords.length; k++) {
+      const ch = chords[k];
+      if (!ch) continue;
+      const on = bits[k] === '1';
+      const trail = !on && prev && prev[k] === '1';
+      ch.classList.toggle('live', on);
+      ch.classList.toggle('trail', trail);
+      ch.classList.toggle('idle', !on && !trail);
+      if (on) {
+        activeCount++;
+        activeNodes[mdData.links[k][0]] = 1;
+        activeNodes[mdData.links[k][1]] = 1;
+      }
+    }
+    for (let i = 0; i < mdData.nNodes; i++) {
+      const dim = !activeNodes[i];
+      if (nodes[i]) nodes[i].classList.toggle('dim', dim);
+      if (labels[i]) labels[i].classList.toggle('dim', dim);
+    }
+    const px = xAt(mdIdx).toFixed(1);
+    playhead.setAttribute('x1', px); playhead.setAttribute('x2', px);
+    playdot.setAttribute('cx', px);
+    playdot.setAttribute('cy', yAt(mdData.total[mdIdx]).toFixed(1));
+    const fId = mdData.frameIds[mdIdx];
+    const tLabel = mdData.useFrameAxis
+      ? `Frame ${fId}/${mdData.totalTrajFrames - 1}`
+      : `t = ${mdData.times[mdIdx].toFixed(2)} ns · Frame ${fId}/${mdData.totalTrajFrames - 1}`;
+    const sc = mdData.scores && mdData.scores[mdIdx] !== null
+      ? ` · score ${mdData.scores[mdIdx] >= 0 ? '+' : ''}${mdData.scores[mdIdx].toFixed(1)}` : '';
+    hud.textContent = `${tLabel} · ${activeCount} ribbons · ${mdData.hbonds[mdIdx]} H-bonds${sc}`;
+  }
+
+  function setMode(mode) {
+    mdMode = mode;
+    const isAnim = mode === 'anim';
+    svg.classList.toggle('anim', isAnim);
+    btnAnim.classList.toggle('active', isAnim);
+    btnOcc.classList.toggle('active', !isAnim);
+    if (isAnim) {
+      applyFrame(mdIdx);
+    } else {
+      playing = false; updatePlayBtn();
+      chords.forEach(c => c && c.classList.remove('live', 'trail', 'idle'));
+      nodes.forEach(n => n && n.classList.remove('dim'));
+      labels.forEach(l => l && l.classList.remove('dim'));
+      hud.textContent = `Aggregate occupancy across ${mdData.totalTrajFrames} frames`;
+    }
+  }
+  function updatePlayBtn() { btnPlay.innerHTML = playing ? '&#9208; Pause' : '&#9654; Play'; }
+  function tick(ts) {
+    rafId = requestAnimationFrame(tick);
+    if (!playing || mdMode !== 'anim') return;
+    const msPerFrame = 100 / parseFloat(speedSel.value || '1');
+    if (ts - lastTick >= msPerFrame) {
+      lastTick = ts;
+      applyFrame(mdIdx + 1);
+    }
+  }
+
+  btnAnim.onclick = () => setMode('anim');
+  btnOcc.onclick = () => setMode('occ');
+  btnPlay.onclick = () => {
+    if (mdMode !== 'anim') setMode('anim');
+    playing = !playing; updatePlayBtn();
+  };
+  document.getElementById('btn-prev').onclick = () => {
+    if (mdMode !== 'anim') setMode('anim');
+    playing = false; updatePlayBtn(); applyFrame(mdIdx - 1);
+  };
+  document.getElementById('btn-next').onclick = () => {
+    if (mdMode !== 'anim') setMode('anim');
+    playing = false; updatePlayBtn(); applyFrame(mdIdx + 1);
+  };
+  ghostChk.onchange = () => svg.classList.toggle('no-ghost', !ghostChk.checked);
+  scrubber.oninput = () => {
+    if (mdMode !== 'anim') setMode('anim');
+    playing = false; updatePlayBtn(); applyFrame(parseInt(scrubber.value, 10));
+  };
+  const scrubAt = ev => {
+    const r = spark.getBoundingClientRect();
+    const frac = Math.max(0, Math.min(1, (ev.clientX - r.left) / Math.max(1, r.width)));
+    if (mdMode !== 'anim') setMode('anim');
+    playing = false; updatePlayBtn();
+    applyFrame(Math.round(frac * Math.max(0, N - 1)));
+  };
+  let dragging = false;
+  spark.addEventListener('pointerdown', ev => { dragging = true; spark.setPointerCapture(ev.pointerId); scrubAt(ev); });
+  spark.addEventListener('pointermove', ev => { if (dragging) scrubAt(ev); });
+  spark.addEventListener('pointerup', () => { dragging = false; });
+  document.addEventListener('keydown', ev => {
+    if (ev.target.tagName === 'INPUT' || ev.target.tagName === 'SELECT') return;
+    if (ev.code === 'Space') { ev.preventDefault(); btnPlay.click(); }
+    else if (ev.code === 'ArrowLeft') document.getElementById('btn-prev').click();
+    else if (ev.code === 'ArrowRight') document.getElementById('btn-next').click();
+  });
+
+  setMode('anim');
+  updatePlayBtn();
+  rafId = requestAnimationFrame(tick);
+}
+
+function source() {
+  clearHover();
+  const copy = svg.cloneNode(true);
+  copy.querySelectorAll('.off').forEach(e => e.remove());
+  if (svg.classList.contains('anim')) {
+    const noGhost = svg.classList.contains('no-ghost');
+    copy.querySelectorAll('.chord').forEach(ch => {
+      if (ch.classList.contains('live')) { ch.setAttribute('fill-opacity', '0.88'); ch.setAttribute('stroke-width', '0.45'); }
+      else if (ch.classList.contains('trail')) { ch.setAttribute('fill-opacity', '0.24'); }
+      else if (noGhost) { ch.remove(); }
+      else { ch.setAttribute('fill-opacity', '0.045'); ch.setAttribute('stroke-opacity', '0.08'); }
+    });
+    copy.querySelectorAll('.node.dim').forEach(n => n.setAttribute('opacity', '0.24'));
+    copy.querySelectorAll('.label.dim').forEach(l => l.setAttribute('opacity', '0.34'));
+  }
+  copy.setAttribute('width', 2000); copy.setAttribute('height', 2000);
+  copy.insertAdjacentHTML('afterbegin', '<style>text{font:bold 5.20px Helvetica,Arial,sans-serif}</style>');
+  return new XMLSerializer().serializeToString(copy);
+}
+function save(blob, ext) {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = 'VDR_L1_interactions_chord.' + ext; a.click();
+}
+document.getElementById('svg-out').onclick = () =>
+  save(new Blob([source()], {type: 'image/svg+xml'}), 'svg');
+document.getElementById('png-out').onclick = () => {
+  const img = new Image();
+  img.onload = () => {
+    const canvas = document.createElement('canvas');
+    canvas.width = canvas.height = 2000;
+    canvas.getContext('2d').drawImage(img, 0, 0, 2000, 2000);
+    canvas.toBlob(b => save(b, 'png'));
+  };
+  img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(source());
+};
+</script>
+</body></html>

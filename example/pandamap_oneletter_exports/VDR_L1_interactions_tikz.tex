@@ -1,0 +1,76 @@
+% PandaMap TikZ export: Interaction map: VDR · L1
+% Needs \usepackage{tikz}; include it with \input{this file}.
+\begin{tikzpicture}[x=0.5cm, y=0.5cm, font=\sffamily\scriptsize,
+  bond/.style={line width=0.9pt, line cap=round},
+  contact/.style={line width=1.1pt, line cap=round},
+  residue/.style={draw, rounded corners=2pt, line width=0.5pt, minimum width=1.15cm,
+    minimum height=0.42cm, inner sep=1.5pt, font=\sffamily\scriptsize\bfseries},
+  atom/.style={fill=pmpaper, inner sep=0.6pt, font=\sffamily\small\bfseries}]
+\definecolor{pmpaper}{HTML}{FFFFFF}
+\definecolor{pmink}{HTML}{343A40}
+\definecolor{pmedge}{HTML}{495057}
+\definecolor{pmhydrogenbonds}{HTML}{1A8F3C}
+\definecolor{pmalkylpi}{HTML}{4C7FB0}
+\definecolor{pmhydrophobic}{HTML}{868E96}
+\definecolor{pmfillHydrophobicresidue}{HTML}{E6F4D7}
+\definecolor{pmfillPositiveresidue}{HTML}{DCDCFF}
+\definecolor{pmatomO}{HTML}{D62828}
+% contacts (drawn first, under the ligand and the residues)
+\coordinate (r0) at (-8.43,-1.59);
+\coordinate (r1) at (3.59,-6.17);
+\coordinate (r2) at (6.41,-5.16);
+\coordinate (r3) at (-8.64,1.57);
+\draw[contact, solid, pmhydrogenbonds] (r3) -- (-5.37,0.53);  % K315, 3.13 A
+\draw[contact, dashed, pmalkylpi] (r0) -- (-3.77,0.01);  % F316, 4.23 A
+\fill[pmalkylpi] (-3.77,0.01) circle (2pt);
+\draw[contact, dotted, pmhydrophobic] (r1) -- (1.00,-1.16);  % L393, 3.11 A
+\draw[contact, dotted, pmhydrophobic] (r2) -- (1.00,-1.16);  % P312, 3.57 A
+\draw[contact, dotted, pmhydrophobic] (r0) -- (-4.09,-0.85);  % F316, 3.46 A
+% ligand
+\draw[bond, pmink] (2.76,1.91) -- (2.39,1.03);
+\draw[bond, pmink] (2.39,1.03) -- (3.33,0.95);
+\draw[bond, pmink] (2.39,1.03) -- (1.72,0.36);
+\draw[bond, pmink] (3.33,0.95) -- (4.23,0.66);
+\draw[bond, pmink] (4.23,0.66) -- (4.65,-0.18);
+\draw[bond, pmink] (4.65,-0.18) -- (4.51,-1.12);
+\draw[bond, pmink] (4.51,-1.12) -- (3.68,-0.67);
+\draw[bond, pmink] (4.51,-1.12) -- (5.44,-0.94);
+\draw[bond, pmink] (1.72,0.36) -- (1.75,-0.59);
+\draw[bond, pmink] (1.72,0.36) -- (0.78,0.26);
+\draw[bond, pmink] (1.75,-0.59) -- (1.00,-1.16);
+\draw[bond, pmink] (0.78,0.26) -- (0.27,-0.55);
+\draw[bond, pmink] (0.78,0.26) -- (-0.15,0.45);
+\draw[bond, pmink] (0.78,0.26) -- (0.64,1.20);
+\draw[bond, pmink] (1.00,-1.16) -- (0.27,-0.55);
+\draw[bond, pmink] (0.27,-0.55) -- (-0.56,-1.01);
+\draw[bond, pmink] (-0.15,0.45) -- (-1.07,0.65);
+\draw[bond, pmink] (-0.56,-1.01) -- (-1.17,-0.29);
+\draw[bond, pmink] (-0.56,-1.01) -- (-1.46,-1.33);
+\draw[bond, pmink, line width=0.7pt] (-0.74,-0.90) -- (-1.39,-1.13);
+\draw[bond, pmink] (-1.07,0.65) -- (-1.17,-0.29);
+\draw[bond, pmink] (-1.46,-1.33) -- (-2.40,-1.22);
+\draw[bond, pmink] (-2.40,-1.22) -- (-3.17,-0.66);
+\draw[bond, pmink, line width=0.7pt] (-2.42,-1.02) -- (-2.96,-0.61);
+\draw[bond, pmink] (-3.17,-0.66) -- (-4.09,-0.85);
+\draw[bond, pmink] (-3.17,-0.66) -- (-3.01,0.28);
+\draw[bond, pmink] (-4.09,-0.85) -- (-4.79,-0.21);
+\draw[bond, pmink] (-3.01,0.28) -- (-3.45,1.11);
+\draw[bond, pmink] (-3.01,0.28) -- (-2.38,0.98);
+\draw[bond, pmink, line width=0.7pt] (-2.80,0.27) -- (-2.34,0.78);
+\draw[bond, pmink] (-4.79,-0.21) -- (-4.09,0.41);
+\draw[bond, pmink] (-4.79,-0.21) -- (-5.37,0.53);
+\draw[bond, pmink] (-3.45,1.11) -- (-4.09,0.41);
+\node[atom, text=pmatomO] at (-5.37,0.53) {O};
+% residues
+\node[residue, fill=pmfillHydrophobicresidue, draw=pmedge] at (r0) {F316};
+\node[residue, fill=pmfillHydrophobicresidue, draw=pmedge] at (r1) {L393};
+\node[residue, fill=pmfillHydrophobicresidue, draw=pmedge] at (r2) {P312};
+\node[residue, fill=pmfillPositiveresidue, draw=pmedge] at (r3) {K315};
+\node[font=\sffamily\normalsize] at (-1.11,3.51) {Interaction map: VDR $\cdot$ L1};
+% legend
+\begin{scope}[shift={(-9.64,-8.37)}] \draw[contact, solid, pmhydrogenbonds] (0,0) -- (1.4,0); \node[right] at (1.6,0) {Hydrogen bond}; \end{scope}
+\begin{scope}[shift={(-3.96,-8.37)}] \draw[contact, dashed, pmalkylpi] (0,0) -- (1.4,0); \node[right] at (1.6,0) {Alkyl--$\pi$}; \end{scope}
+\begin{scope}[shift={(1.73,-8.37)}] \draw[contact, dotted, pmhydrophobic] (0,0) -- (1.4,0); \node[right] at (1.6,0) {Hydrophobic}; \end{scope}
+\begin{scope}[shift={(-9.64,-9.32)}] \node[residue, fill=pmfillHydrophobicresidue, draw=pmedge, minimum width=0.5cm] at (0.7,0) {}; \node[right] at (1.6,0) {Hydrophobic residue}; \end{scope}
+\begin{scope}[shift={(-3.96,-9.32)}] \node[residue, fill=pmfillPositiveresidue, draw=pmedge, minimum width=0.5cm] at (0.7,0) {}; \node[right] at (1.6,0) {Positive residue}; \end{scope}
+\end{tikzpicture}

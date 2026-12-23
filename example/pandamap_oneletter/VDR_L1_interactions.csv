@@ -1,0 +1,6 @@
+interaction_type,protein_residue,protein_resnum,protein_chain,protein_atom,ligand_atom,ligand_element,distance_A,solvent_accessible,halogen_element
+alkyl_pi,F,316,A,CD1,C22,C,4.23,False,
+hydrogen_bonds,K,315,A,NZ,O,O,3.13,True,
+hydrophobic,L,393,A,CD2,C12,C,3.11,False,
+hydrophobic,F,316,A,CA,C22,C,3.46,False,
+hydrophobic,P,312,A,CB,C12,C,3.57,False,

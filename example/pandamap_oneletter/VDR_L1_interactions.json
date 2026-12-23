@@ -1,0 +1,170 @@
+{
+  "pandamap_version": "4.15.0",
+  "structure": "VDR.pdbqt",
+  "ligand": {
+    "name": "L1",
+    "chain": "L",
+    "number": 999,
+    "n_heavy_atoms": 28,
+    "file": "L1.pdbqt",
+    "pose": 1,
+    "docking_score": -8.445
+  },
+  "units": {
+    "distance": "angstrom",
+    "angle": "degree"
+  },
+  "summary": {
+    "n_interactions": 5,
+    "n_residues": 4,
+    "by_type": {
+      "alkyl_pi": 1,
+      "hydrogen_bonds": 1,
+      "hydrophobic": 3
+    }
+  },
+  "interactions": [
+    {
+      "type": "alkyl_pi",
+      "residue": {
+        "name": "F",
+        "number": 316,
+        "chain": "A"
+      },
+      "protein_atom": "CD1",
+      "ligand_atom": "C22",
+      "ligand_element": "C",
+      "distance": 4.226,
+      "solvent_accessible": false
+    },
+    {
+      "type": "hydrogen_bonds",
+      "residue": {
+        "name": "K",
+        "number": 315,
+        "chain": "A"
+      },
+      "protein_atom": "NZ",
+      "ligand_atom": "O",
+      "ligand_element": "O",
+      "distance": 3.127,
+      "solvent_accessible": true,
+      "angle": 157.0
+    },
+    {
+      "type": "hydrophobic",
+      "residue": {
+        "name": "L",
+        "number": 393,
+        "chain": "A"
+      },
+      "protein_atom": "CD2",
+      "ligand_atom": "C12",
+      "ligand_element": "C",
+      "distance": 3.112,
+      "solvent_accessible": false
+    },
+    {
+      "type": "hydrophobic",
+      "residue": {
+        "name": "F",
+        "number": 316,
+        "chain": "A"
+      },
+      "protein_atom": "CA",
+      "ligand_atom": "C22",
+      "ligand_element": "C",
+      "distance": 3.464,
+      "solvent_accessible": false
+    },
+    {
+      "type": "hydrophobic",
+      "residue": {
+        "name": "P",
+        "number": 312,
+        "chain": "A"
+      },
+      "protein_atom": "CB",
+      "ligand_atom": "C12",
+      "ligand_element": "C",
+      "distance": 3.572,
+      "solvent_accessible": false
+    }
+  ],
+  "residues": [
+    {
+      "name": "F",
+      "number": 316,
+      "chain": "A",
+      "solvent_accessible": false,
+      "n_contacts": 2,
+      "closest_distance": 3.464,
+      "types": [
+        "alkyl_pi",
+        "hydrophobic"
+      ]
+    },
+    {
+      "name": "L",
+      "number": 393,
+      "chain": "A",
+      "solvent_accessible": false,
+      "n_contacts": 1,
+      "closest_distance": 3.112,
+      "types": [
+        "hydrophobic"
+      ]
+    },
+    {
+      "name": "K",
+      "number": 315,
+      "chain": "A",
+      "solvent_accessible": true,
+      "n_contacts": 1,
+      "closest_distance": 3.127,
+      "types": [
+        "hydrogen_bonds"
+      ]
+    },
+    {
+      "name": "P",
+      "number": 312,
+      "chain": "A",
+      "solvent_accessible": false,
+      "n_contacts": 1,
+      "closest_distance": 3.572,
+      "types": [
+        "hydrophobic"
+      ]
+    }
+  ],
+  "interaction_score": {
+    "score": 3.130000114440918,
+    "dG_estimated": 3.130000114440918,
+    "breakdown": {
+      "hydrogen_bonds": {
+        "unique_residues": 1,
+        "weight": -1.2,
+        "contribution_kcal_mol": -0.75
+      },
+      "hydrophobic": {
+        "unique_residues": 3,
+        "weight": -0.3,
+        "contribution_kcal_mol": -0.8600000143051147
+      },
+      "alkyl_pi": {
+        "unique_residues": 1,
+        "weight": -0.2,
+        "contribution_kcal_mol": -0.17000000178813934
+      },
+      "rotatable_bond_penalty": {
+        "unique_residues": 4,
+        "weight": 0.5,
+        "contribution_kcal_mol": 2.0
+      }
+    },
+    "calibrated": false,
+    "interpretation": "Empirical interaction score on a kcal/mol scale. It is not calibrated against measured affinities and is not a predicted binding free energy.",
+    "note": "Use it to compare poses or close analogues of the same ligand, not to judge absolute binding strength. For affinities use FEP, MM-GBSA or experiment."
+  }
+}

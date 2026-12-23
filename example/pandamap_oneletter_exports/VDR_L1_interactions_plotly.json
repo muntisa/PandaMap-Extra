@@ -1,0 +1,231 @@
+{
+ "data": [
+  {
+   "type": "scatter",
+   "mode": "markers",
+   "name": "Hydrogen bond",
+   "legendgroup": "Hydrogen bond",
+   "y": [
+    "K315"
+   ],
+   "text": [
+    "L1 O – K315 NZ · Hydrogen bond · 3.13 Å<br>Hydrogen bond · 3.13 Å"
+   ],
+   "hoverinfo": "text",
+   "x": [
+    "O"
+   ],
+   "marker": {
+    "color": "#1a8f3c",
+    "opacity": 0.85,
+    "line": {
+     "color": "white",
+     "width": 1
+    },
+    "size": [
+     25.59
+    ]
+   }
+  },
+  {
+   "type": "scatter",
+   "mode": "markers",
+   "name": "Hydrogen bond",
+   "legendgroup": "Hydrogen bond",
+   "y": [
+    "K315"
+   ],
+   "text": [
+    "L1 O – K315 NZ · Hydrogen bond · 3.13 Å<br>Hydrogen bond · 3.13 Å"
+   ],
+   "hoverinfo": "text",
+   "x": [
+    3.13
+   ],
+   "xaxis": "x2",
+   "showlegend": false,
+   "marker": {
+    "color": "#1a8f3c",
+    "size": 9
+   }
+  },
+  {
+   "type": "scatter",
+   "mode": "markers",
+   "name": "Alkyl–π",
+   "legendgroup": "Alkyl–π",
+   "y": [
+    "F316"
+   ],
+   "text": [
+    "L1 ring – F316 CD1 · Alkyl–π · 4.23 Å<br>Alkyl–π · 4.23 Å"
+   ],
+   "hoverinfo": "text",
+   "x": [
+    "Ring 1"
+   ],
+   "marker": {
+    "color": "#4c7fb0",
+    "opacity": 0.85,
+    "line": {
+     "color": "white",
+     "width": 1
+    },
+    "size": [
+     17.889999999999997
+    ]
+   }
+  },
+  {
+   "type": "scatter",
+   "mode": "markers",
+   "name": "Alkyl–π",
+   "legendgroup": "Alkyl–π",
+   "y": [
+    "F316"
+   ],
+   "text": [
+    "L1 ring – F316 CD1 · Alkyl–π · 4.23 Å<br>Alkyl–π · 4.23 Å"
+   ],
+   "hoverinfo": "text",
+   "x": [
+    4.23
+   ],
+   "xaxis": "x2",
+   "showlegend": false,
+   "marker": {
+    "color": "#4c7fb0",
+    "size": 9
+   }
+  },
+  {
+   "type": "scatter",
+   "mode": "markers",
+   "name": "Hydrophobic",
+   "legendgroup": "Hydrophobic",
+   "y": [
+    "L393",
+    "P312",
+    "F316"
+   ],
+   "text": [
+    "L1 C12 – L393 CD2 · Hydrophobic · 3.11 Å<br>Hydrophobic · 3.11 Å",
+    "L1 C12 – P312 CB · Hydrophobic · 3.57 Å<br>Hydrophobic · 3.57 Å",
+    "L1 C22 – F316 CA · Hydrophobic · 3.46 Å<br>Hydrophobic · 3.46 Å"
+   ],
+   "hoverinfo": "text",
+   "x": [
+    "C12",
+    "C12",
+    "C22"
+   ],
+   "marker": {
+    "color": "#868e96",
+    "opacity": 0.85,
+    "line": {
+     "color": "white",
+     "width": 1
+    },
+    "size": [
+     25.73,
+     22.51,
+     23.28
+    ]
+   }
+  },
+  {
+   "type": "scatter",
+   "mode": "markers",
+   "name": "Hydrophobic",
+   "legendgroup": "Hydrophobic",
+   "y": [
+    "L393",
+    "P312",
+    "F316"
+   ],
+   "text": [
+    "L1 C12 – L393 CD2 · Hydrophobic · 3.11 Å<br>Hydrophobic · 3.11 Å",
+    "L1 C12 – P312 CB · Hydrophobic · 3.57 Å<br>Hydrophobic · 3.57 Å",
+    "L1 C22 – F316 CA · Hydrophobic · 3.46 Å<br>Hydrophobic · 3.46 Å"
+   ],
+   "hoverinfo": "text",
+   "x": [
+    3.11,
+    3.57,
+    3.46
+   ],
+   "xaxis": "x2",
+   "showlegend": false,
+   "marker": {
+    "color": "#868e96",
+    "size": 9
+   }
+  }
+ ],
+ "layout": {
+  "title": {
+   "text": "Contacts: VDR · L1",
+   "font": {
+    "color": "black"
+   }
+  },
+  "paper_bgcolor": "white",
+  "plot_bgcolor": "white",
+  "font": {
+   "color": "#212529"
+  },
+  "height": 420,
+  "hovermode": "closest",
+  "legend": {
+   "title": {
+    "text": "Interaction"
+   },
+   "itemsizing": "constant"
+  },
+  "xaxis": {
+   "color": "#212529",
+   "gridcolor": "rgba(134,142,150,0.2)",
+   "zeroline": false,
+   "domain": [
+    0,
+    0.68
+   ],
+   "title": {
+    "text": "Ligand atom or ring"
+   },
+   "categoryorder": "array",
+   "categoryarray": [
+    "C12",
+    "Ring 1",
+    "C22",
+    "O"
+   ],
+   "type": "category"
+  },
+  "xaxis2": {
+   "color": "#212529",
+   "gridcolor": "rgba(134,142,150,0.2)",
+   "zeroline": false,
+   "domain": [
+    0.74,
+    1
+   ],
+   "title": {
+    "text": "Distance (Å)"
+   }
+  },
+  "yaxis": {
+   "color": "#212529",
+   "gridcolor": "rgba(134,142,150,0.2)",
+   "zeroline": false,
+   "categoryorder": "array",
+   "categoryarray": [
+    "L393",
+    "F316",
+    "K315",
+    "P312"
+   ],
+   "type": "category"
+  }
+ }
+}

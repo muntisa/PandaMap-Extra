@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact network: VDR · L1</title>
+<style>
+  body { margin: 0; background: white; color: black;
+         font: 15px/1.4 "Helvetica Neue", Helvetica, Arial, sans-serif; }
+  main { max-width: 980px; margin: 0 auto; padding: 24px 16px; text-align: center; }
+  h1 { font-size: 22px; font-weight: 500; margin: 0 0 4px; }
+  svg { width: 100%; height: auto; display: block; margin: 0 auto; touch-action: none; }
+  svg text { font-size: 0.4px; font-weight: bold; text-anchor: middle;
+             dominant-baseline: central; pointer-events: none; }
+  svg .res text { fill: #212529; }
+  svg text.atom { font-size: 0.5px; }
+  .res { cursor: grab; } .res.drag { cursor: grabbing; }
+  .edge, .res { transition: opacity .15s; }
+  svg.focus .edge, svg.focus .res { opacity: .12; }
+  svg.focus .on { opacity: 1 !important; }
+  .off { display: none; }
+  #legend { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin: 8px 0; }
+  #legend button, #tools button { font: inherit; font-size: 13px; color: black;
+      background: transparent; border: 1px solid #868e96; border-radius: 14px;
+      padding: 3px 10px; cursor: pointer; }
+  #legend button span { display: inline-block; width: 10px; height: 10px;
+      border-radius: 50%; margin-right: 6px; }
+  #legend button.hidden { opacity: .35; text-decoration: line-through; }
+  #legend small { color: #868e96; }
+  #tools { margin-top: 10px; display: flex; gap: 8px; justify-content: center; }
+  p { color: #868e96; font-size: 13px; margin: 6px 0; }
+  #tip { position: fixed; display: none; pointer-events: none; max-width: 360px;
+         background: black; color: white; padding: 6px 9px; border-radius: 6px;
+         font-size: 13px; text-align: left; }
+</style></head>
+<body><main>
+<h1>Contact network: VDR · L1</h1>
+<svg id="net" xmlns="http://www.w3.org/2000/svg" viewBox="-10.37 -3.52 19.00 12.87" role="img"
+     aria-label="Contact network: VDR · L1"><rect x="-10.37" y="-3.52" width="19.00" height="12.87" fill="white"/>
+<g id="edges"><line class="edge r3 t-hydrogen_bonds" data-r="3" x1="-8.368" y1="-1.522" x2="-3.359" y2="-0.334" stroke="#1a8f3c" stroke-width="0.09" stroke-dasharray="" stroke-linecap="round" data-tip="K315 NZ → O · Hydrogen bond · 3.13 Å" data-focus=".r3"/><line class="edge r0 t-alkyl_pi" data-r="0" x1="-8.358" y1="1.578" x2="-2.354" y2="-0.008" stroke="#4c7fb0" stroke-width="0.09" stroke-dasharray="0.28 0.16" stroke-linecap="round" data-tip="F316 CD1 → C22 (ring) · Alkyl–π · 4.23 Å" data-focus=".r0"/><circle class="edge r0 t-alkyl_pi" cx="-2.354" cy="-0.008" r="0.14" fill="#4c7fb0"/><line class="edge r1 t-hydrophobic" data-r="1" x1="4.279" y1="7.351" x2="0.624" y2="0.725" stroke="#868e96" stroke-width="0.09" stroke-dasharray="0.04 0.14" stroke-linecap="round" data-tip="L393 CD2 → C12 · Hydrophobic · 3.11 Å" data-focus=".r1"/><line class="edge r2 t-hydrophobic" data-r="2" x1="6.629" y1="5.329" x2="0.624" y2="0.725" stroke="#868e96" stroke-width="0.09" stroke-dasharray="0.04 0.14" stroke-linecap="round" data-tip="P312 CB → C12 · Hydrophobic · 3.57 Å" data-focus=".r2"/><line class="edge r0 t-hydrophobic" data-r="0" x1="-8.358" y1="1.578" x2="-2.559" y2="0.530" stroke="#868e96" stroke-width="0.09" stroke-dasharray="0.04 0.14" stroke-linecap="round" data-tip="F316 CA → C22 · Hydrophobic · 3.46 Å" data-focus=".r0"/></g><g id="ligand"><line x1="1.724" y1="-1.191" x2="1.492" y2="-0.647" stroke="#343a40" stroke-width="0.09" stroke-linecap="round"/><line x1="1.492" y1="-0.647" x2="2.081" y2="-0.593" stroke="#343a40" stroke-width="0.09" stroke-linecap="round"/><line x1="1.492" y1="-0.647" x2="1.078" y2="-0.223" stroke="#343a40" stroke-width="0.09" stroke-linecap="round"/><line x1="2.081" y1="-0.593" x2="2.644" y2="-0.414" stroke="#343a40" stroke-width="0.09" stroke-linecap="round"/><line x1="2.644" y1="-0.414" x2="2.909" y2="0.115" stroke="#343a40" stroke-width="0.09" stroke-linecap="round"/><line x1="2.909" y1="0.115" x2="2.820" y2="0.699" stroke="#343a40" stroke-width="0.09" stroke-linecap="round"/><line x1="2.820" y1="0.699" x2="2.300" y2="0.419" stroke="#343a40" stroke-width="0.09" stroke-linecap="round"/><line x1="2.820" y1="0.699" x2="3.400" y2="0.588" stroke="#343a40" stroke-width="0.09" stroke-linecap="round"/><line x1="1.078" y1="-0.223" x2="1.095" y2="0.368" stroke="#343a40" stroke-width="0.09" stroke-linecap="round"/><line x1="1.078" y1="-0.223" x2="0.488" y2="-0.161" stroke="#343a40" stroke-width="0.09" stroke-linecap="round"/><line x1="1.095" y1="0.368" x2="0.624" y2="0.725" stroke="#343a40" stroke-width="0.09" stroke-linecap="round"/><line x1="0.488" y1="-0.161" x2="0.172" y2="0.344" stroke="#343a40" stroke-width="0.09" stroke-linecap="round"/><line x1="0.488" y1="-0.161" x2="-0.091" y2="-0.280" stroke="#343a40" stroke-width="0.09" stroke-linecap="round"/><line x1="0.488" y1="-0.161" x2="0.399" y2="-0.748" stroke="#343a40" stroke-width="0.09" stroke-linecap="round"/><line x1="0.624" y1="0.725" x2="0.172" y2="0.344" stroke="#343a40" stroke-width="0.09" stroke-linecap="round"/><line x1="0.172" y1="0.344" x2="-0.351" y2="0.630" stroke="#343a40" stroke-width="0.09" stroke-linecap="round"/><line x1="-0.091" y1="-0.280" x2="-0.667" y2="-0.407" stroke="#343a40" stroke-width="0.09" stroke-linecap="round"/><line x1="-0.351" y1="0.630" x2="-0.731" y2="0.179" stroke="#343a40" stroke-width="0.09" stroke-linecap="round"/><line x1="-0.351" y1="0.630" x2="-0.912" y2="0.831" stroke="#343a40" stroke-width="0.09" stroke-linecap="round"/><line x1="-0.464" y1="0.564" x2="-0.868" y2="0.708" stroke="#343a40" stroke-width="0.065" stroke-linecap="round"/><line x1="-0.667" y1="-0.407" x2="-0.731" y2="0.179" stroke="#343a40" stroke-width="0.09" stroke-linecap="round"/><line x1="-0.912" y1="0.831" x2="-1.503" y2="0.765" stroke="#343a40" stroke-width="0.09" stroke-linecap="round"/><line x1="-1.503" y1="0.765" x2="-1.979" y2="0.411" stroke="#343a40" stroke-width="0.09" stroke-linecap="round"/><line x1="-1.509" y1="0.635" x2="-1.852" y2="0.380" stroke="#343a40" stroke-width="0.065" stroke-linecap="round"/><line x1="-1.979" y1="0.411" x2="-2.559" y2="0.530" stroke="#343a40" stroke-width="0.09" stroke-linecap="round"/><line x1="-1.979" y1="0.411" x2="-1.879" y2="-0.173" stroke="#343a40" stroke-width="0.09" stroke-linecap="round"/><line x1="-2.559" y1="0.530" x2="-2.997" y2="0.133" stroke="#343a40" stroke-width="0.09" stroke-linecap="round"/><line x1="-1.879" y1="-0.173" x2="-2.158" y2="-0.695" stroke="#343a40" stroke-width="0.09" stroke-linecap="round"/><line x1="-1.879" y1="-0.173" x2="-1.484" y2="-0.613" stroke="#343a40" stroke-width="0.09" stroke-linecap="round"/><line x1="-1.749" y1="-0.168" x2="-1.465" y2="-0.485" stroke="#343a40" stroke-width="0.065" stroke-linecap="round"/><line x1="-2.997" y1="0.133" x2="-2.553" y2="-0.257" stroke="#343a40" stroke-width="0.09" stroke-linecap="round"/><line x1="-2.997" y1="0.133" x2="-3.359" y2="-0.334" stroke="#343a40" stroke-width="0.09" stroke-linecap="round"/><line x1="-2.158" y1="-0.695" x2="-2.553" y2="-0.257" stroke="#343a40" stroke-width="0.09" stroke-linecap="round"/><circle cx="-3.359" cy="-0.334" r="0.3" fill="white"/><text class="atom" x="-3.359" y="-0.334" fill="#d62828">O</text></g><g id="nodes"><g class="res r0" data-r="0" transform="translate(-8.358 1.578)" data-tip="F316: 2 contacts (Alkyl–π, Hydrophobic)" data-focus=".r0"><rect x="-1.15" y="-0.39" width="2.3" height="0.78" rx="0.2" fill="#e6f4d7" stroke="#495057" stroke-width="0.05"/><text x="0" y="0">F316</text></g><g class="res r1" data-r="1" transform="translate(4.279 7.351)" data-tip="L393: 1 contact (Hydrophobic)" data-focus=".r1"><rect x="-1.15" y="-0.39" width="2.3" height="0.78" rx="0.2" fill="#e6f4d7" stroke="#495057" stroke-width="0.05"/><text x="0" y="0">L393</text></g><g class="res r2" data-r="2" transform="translate(6.629 5.329)" data-tip="P312: 1 contact (Hydrophobic)" data-focus=".r2"><rect x="-1.15" y="-0.39" width="2.3" height="0.78" rx="0.2" fill="#e6f4d7" stroke="#495057" stroke-width="0.05"/><text x="0" y="0">P312</text></g><g class="res r3" data-r="3" transform="translate(-8.368 -1.522)" data-tip="K315: 1 contact (Hydrogen bond)" data-focus=".r3"><rect x="-1.15" y="-0.39" width="2.3" height="0.78" rx="0.2" fill="#dcdcff" stroke="#495057" stroke-width="0.05"/><text x="0" y="0">K315</text></g></g></svg>
+<div id="legend"><button data-type="hydrogen_bonds"><span style="background:#1a8f3c"></span>Hydrogen bond <small>1</small></button><button data-type="alkyl_pi"><span style="background:#4c7fb0"></span>Alkyl–π <small>1</small></button><button data-type="hydrophobic"><span style="background:#868e96"></span>Hydrophobic <small>3</small></button></div>
+<p>Drag residues to rearrange them; hover a residue or a contact to trace it; click a legend
+entry to hide that type.</p>
+<div id="tools"><button id="svg-out">Download SVG</button>
+<button id="png-out">Download PNG</button></div>
+</main>
+<div id="tip"></div>
+<script>
+const svg = document.getElementById('net'), tip = document.getElementById('tip');
+let dragging = null;
+function clear() {
+  svg.classList.remove('focus');
+  svg.querySelectorAll('.on').forEach(e => e.classList.remove('on'));
+  tip.style.display = 'none';
+}
+svg.querySelectorAll('[data-tip]').forEach(el => {
+  el.addEventListener('mouseenter', () => {
+    if (dragging) return;
+    svg.classList.add('focus');
+    svg.querySelectorAll(el.dataset.focus).forEach(e => e.classList.add('on'));
+  });
+  el.addEventListener('mousemove', ev => {
+    if (dragging) return;
+    tip.textContent = el.dataset.tip;
+    tip.style.display = 'block';
+    tip.style.left = Math.min(ev.clientX + 14, innerWidth - tip.offsetWidth - 8) + 'px';
+    tip.style.top = Math.min(ev.clientY + 14, innerHeight - tip.offsetHeight - 8) + 'px';
+  });
+  el.addEventListener('mouseleave', clear);
+});
+function point(ev) {
+  const p = svg.createSVGPoint();
+  p.x = ev.clientX; p.y = ev.clientY;
+  return p.matrixTransform(svg.getScreenCTM().inverse());
+}
+svg.querySelectorAll('.res').forEach(g => g.addEventListener('pointerdown', ev => {
+  dragging = g; g.classList.add('drag'); g.setPointerCapture(ev.pointerId); clear();
+}));
+svg.addEventListener('pointermove', ev => {
+  if (!dragging) return;
+  const p = point(ev);
+  dragging.setAttribute('transform', `translate(${p.x} ${p.y})`);
+  svg.querySelectorAll(`line.r${dragging.dataset.r}`).forEach(l => {
+    l.setAttribute('x1', p.x); l.setAttribute('y1', p.y);
+  });
+});
+svg.addEventListener('pointerup', () => {
+  if (dragging) dragging.classList.remove('drag');
+  dragging = null;
+});
+document.querySelectorAll('#legend button').forEach(b => b.addEventListener('click', () => {
+  b.classList.toggle('hidden');
+  svg.querySelectorAll('.t-' + b.dataset.type).forEach(e => e.classList.toggle('off'));
+}));
+const W = 2000, H = Math.round(2000 * 0.6775963104011292);
+function source() {
+  clear();
+  const copy = svg.cloneNode(true);
+  copy.querySelectorAll('.off').forEach(e => e.remove());
+  copy.setAttribute('width', W); copy.setAttribute('height', H);
+  copy.insertAdjacentHTML('afterbegin', '<style>text{font:bold 0.4px Helvetica,Arial,sans-serif;' +
+    'text-anchor:middle;dominant-baseline:central}.res text{fill:#212529}text.atom{font-size:0.5px}</style>');
+  return new XMLSerializer().serializeToString(copy);
+}
+function save(blob, ext) {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = 'VDR_L1_interactions_network.' + ext; a.click();
+}
+document.getElementById('svg-out').onclick = () =>
+  save(new Blob([source()], {type: 'image/svg+xml'}), 'svg');
+document.getElementById('png-out').onclick = () => {
+  const img = new Image();
+  img.onload = () => {
+    const canvas = document.createElement('canvas');
+    canvas.width = W; canvas.height = H;
+    canvas.getContext('2d').drawImage(img, 0, 0, W, H);
+    canvas.toBlob(b => save(b, 'png'));
+  };
+  img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(source());
+};
+</script>
+</body></html>

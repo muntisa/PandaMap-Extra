@@ -1,0 +1,33 @@
+# PandaMap scene: Contacts: VDR · L1
+# Run in ChimeraX: open this file (or: chimerax <this file>)
+open "D:\Projects\Syntenin\example\pandamap_oneletter_exports\VDR_L1_interactions_chimerax_complex.pdb"
+hide atoms
+show cartoons
+color lightgray target c
+transparency 70 target c
+show /L:999 atoms
+style /L:999 stick
+color /L:999 #f08c00 target a
+color /L:999 byhetero
+show /A:312,315,316,393 atoms
+style /A:312,315,316,393 stick
+color /A:312,315,316,393 gray target a
+color /A:312,315,316,393 byhetero
+label /A:312,315,316,393 residues height 0.7 color black
+distance style radius 0.06 dashes 9 decimalPlaces 1
+# Hydrogen bond
+distance /L:999@O /A:315@NZ color #1a8f3c
+marker #51 position 19.47,34.04,44.8 color gray radius 0.25
+# Alkyl–π
+distance /A:316@CD1 #51 color #4c7fb0
+# Hydrophobic
+distance /L:999@C12 /A:393@CD2 color #868e96
+# Hydrophobic
+distance /L:999@C12 /A:312@CB color #868e96
+# Hydrophobic
+distance /L:999@C22 /A:316@CA color #868e96
+view /L:999 /A:312,315,316,393
+lighting soft
+graphics silhouettes true
+set bgColor white
+save "D:\Projects\Syntenin\example\pandamap_oneletter_exports\VDR_L1_interactions_chimerax.png" width 2000 supersample 3

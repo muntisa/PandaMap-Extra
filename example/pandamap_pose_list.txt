@@ -1,0 +1,11 @@
+
+PandaMap 4.15.1 is available (you have 4.15.0).
+Please use the latest version for improved utilization of PandaMap:
+    pip install --upgrade pandamap
+(Set PANDAMAP_NO_UPDATE_CHECK=1 to hide this notice.)
+
+Pose  Ligand  Atoms   Docking score
+1     L1      29      -8.45 kcal/mol
+2     L1      29      -8.22 kcal/mol
+3     L1      29      -7.39 kcal/mol
+4     L1      29      -7.38 kcal/mol

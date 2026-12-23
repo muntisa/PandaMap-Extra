@@ -1,0 +1,4 @@
+﻿ligand,pose,docking_score,interaction_type,interaction_label,protein_residue,protein_residue_one_letter,protein_resnum,protein_chain,protein_atom,ligand_atom,ligand_element,distance_A
+L3,1,-6.937,hydrophobic,Hydrophobic,MET,M,284,A,CB,C7,C,3.54
+L3,1,-6.937,hydrophobic,Hydrophobic,VAL,V,297,A,CG2,C7,C,3.39
+L3,1,-6.937,hydrophobic,Hydrophobic,ILE,I,314,A,CG2,C18,C,3.58
