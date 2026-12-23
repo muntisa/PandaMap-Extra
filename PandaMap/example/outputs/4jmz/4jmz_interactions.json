@@ -1,0 +1,1184 @@
+{
+  "pandamap_version": "4.5.0",
+  "structure": "4jmz.pdb",
+  "ligand": {
+    "name": "HEM",
+    "chain": "A",
+    "number": 301,
+    "n_heavy_atoms": 43
+  },
+  "units": {
+    "distance": "angstrom",
+    "angle": "degree"
+  },
+  "summary": {
+    "n_interactions": 57,
+    "n_residues": 28,
+    "by_type": {
+      "alkyl_pi": 15,
+      "carbon_pi": 2,
+      "donor_pi": 1,
+      "hydrogen_bonds": 13,
+      "hydrophobic": 6,
+      "ionic": 3,
+      "pi_cation": 3,
+      "pi_pi_stacking": 3,
+      "water_bridges": 11
+    }
+  },
+  "interactions": [
+    {
+      "type": "alkyl_pi",
+      "residue": {
+        "name": "TRP",
+        "number": 51,
+        "chain": "A"
+      },
+      "protein_atom": "CD1",
+      "ligand_atom": "C3C",
+      "ligand_element": "C",
+      "distance": 3.304,
+      "solvent_accessible": false
+    },
+    {
+      "type": "alkyl_pi",
+      "residue": {
+        "name": "PRO",
+        "number": 145,
+        "chain": "A"
+      },
+      "protein_atom": "CG",
+      "ligand_atom": "C3B",
+      "ligand_element": "C",
+      "distance": 3.747,
+      "solvent_accessible": false
+    },
+    {
+      "type": "alkyl_pi",
+      "residue": {
+        "name": "HIS",
+        "number": 175,
+        "chain": "A"
+      },
+      "protein_atom": "CD2",
+      "ligand_atom": "C4C",
+      "ligand_element": "C",
+      "distance": 3.839,
+      "solvent_accessible": true
+    },
+    {
+      "type": "alkyl_pi",
+      "residue": {
+        "name": "PHE",
+        "number": 158,
+        "chain": "A"
+      },
+      "protein_atom": "CE1",
+      "ligand_atom": "CAB",
+      "ligand_element": "C",
+      "distance": 3.94,
+      "solvent_accessible": false
+    },
+    {
+      "type": "alkyl_pi",
+      "residue": {
+        "name": "HIS",
+        "number": 181,
+        "chain": "A"
+      },
+      "protein_atom": "CE1",
+      "ligand_atom": "CGD",
+      "ligand_element": "C",
+      "distance": 3.942,
+      "solvent_accessible": true
+    },
+    {
+      "type": "alkyl_pi",
+      "residue": {
+        "name": "TYR",
+        "number": 187,
+        "chain": "A"
+      },
+      "protein_atom": "CD2",
+      "ligand_atom": "CMA",
+      "ligand_element": "C",
+      "distance": 3.981,
+      "solvent_accessible": true
+    },
+    {
+      "type": "alkyl_pi",
+      "residue": {
+        "name": "PHE",
+        "number": 264,
+        "chain": "A"
+      },
+      "protein_atom": "CE2",
+      "ligand_atom": "CBC",
+      "ligand_element": "C",
+      "distance": 4.016,
+      "solvent_accessible": false
+    },
+    {
+      "type": "alkyl_pi",
+      "residue": {
+        "name": "PHE",
+        "number": 260,
+        "chain": "A"
+      },
+      "protein_atom": "CE1",
+      "ligand_atom": "CBC",
+      "ligand_element": "C",
+      "distance": 4.101,
+      "solvent_accessible": false
+    },
+    {
+      "type": "alkyl_pi",
+      "residue": {
+        "name": "LEU",
+        "number": 230,
+        "chain": "A"
+      },
+      "protein_atom": "CD1",
+      "ligand_atom": "C1B",
+      "ligand_element": "C",
+      "distance": 4.175,
+      "solvent_accessible": false
+    },
+    {
+      "type": "alkyl_pi",
+      "residue": {
+        "name": "PRO",
+        "number": 44,
+        "chain": "A"
+      },
+      "protein_atom": "C",
+      "ligand_atom": "C2D",
+      "ligand_element": "C",
+      "distance": 4.931,
+      "solvent_accessible": false
+    },
+    {
+      "type": "alkyl_pi",
+      "residue": {
+        "name": "ALA",
+        "number": 174,
+        "chain": "A"
+      },
+      "protein_atom": "CB",
+      "ligand_atom": "C1D",
+      "ligand_element": "C",
+      "distance": 4.941,
+      "solvent_accessible": false
+    },
+    {
+      "type": "alkyl_pi",
+      "residue": {
+        "name": "ALA",
+        "number": 147,
+        "chain": "A"
+      },
+      "protein_atom": "CB",
+      "ligand_atom": "C2B",
+      "ligand_element": "C",
+      "distance": 4.962,
+      "solvent_accessible": false
+    },
+    {
+      "type": "alkyl_pi",
+      "residue": {
+        "name": "MET",
+        "number": 172,
+        "chain": "A"
+      },
+      "protein_atom": "CE",
+      "ligand_atom": "C3B",
+      "ligand_element": "C",
+      "distance": 5.144,
+      "solvent_accessible": false
+    },
+    {
+      "type": "alkyl_pi",
+      "residue": {
+        "name": "LEU",
+        "number": 177,
+        "chain": "A"
+      },
+      "protein_atom": "CB",
+      "ligand_atom": "C2D",
+      "ligand_element": "C",
+      "distance": 5.162,
+      "solvent_accessible": false
+    },
+    {
+      "type": "alkyl_pi",
+      "residue": {
+        "name": "VAL",
+        "number": 47,
+        "chain": "A"
+      },
+      "protein_atom": "CG1",
+      "ligand_atom": "C2D",
+      "ligand_element": "C",
+      "distance": 5.214,
+      "solvent_accessible": false
+    },
+    {
+      "type": "carbon_pi",
+      "residue": {
+        "name": "TRP",
+        "number": 51,
+        "chain": "A"
+      },
+      "protein_atom": "NE1",
+      "ligand_atom": "C1C",
+      "ligand_element": "C",
+      "distance": 3.132,
+      "solvent_accessible": false
+    },
+    {
+      "type": "carbon_pi",
+      "residue": {
+        "name": "HIS",
+        "number": 181,
+        "chain": "A"
+      },
+      "protein_atom": "ND1",
+      "ligand_atom": "CGA",
+      "ligand_element": "C",
+      "distance": 3.49,
+      "solvent_accessible": true
+    },
+    {
+      "type": "donor_pi",
+      "residue": {
+        "name": "ASP",
+        "number": 146,
+        "chain": "A"
+      },
+      "protein_atom": "O",
+      "ligand_atom": "C2B",
+      "ligand_element": "C",
+      "distance": 4.808,
+      "solvent_accessible": true
+    },
+    {
+      "type": "hydrogen_bonds",
+      "residue": {
+        "name": "SER",
+        "number": 185,
+        "chain": "A"
+      },
+      "protein_atom": "OG",
+      "ligand_atom": "O1A",
+      "ligand_element": "O",
+      "distance": 2.651,
+      "solvent_accessible": true
+    },
+    {
+      "type": "hydrogen_bonds",
+      "residue": {
+        "name": "HIS",
+        "number": 181,
+        "chain": "A"
+      },
+      "protein_atom": "ND1",
+      "ligand_atom": "O2A",
+      "ligand_element": "O",
+      "distance": 2.677,
+      "solvent_accessible": true
+    },
+    {
+      "type": "hydrogen_bonds",
+      "residue": {
+        "name": "HIS",
+        "number": 181,
+        "chain": "A"
+      },
+      "protein_atom": "N",
+      "ligand_atom": "O1A",
+      "ligand_element": "O",
+      "distance": 2.791,
+      "solvent_accessible": true
+    },
+    {
+      "type": "hydrogen_bonds",
+      "residue": {
+        "name": "HIS",
+        "number": 175,
+        "chain": "A"
+      },
+      "protein_atom": "NE2",
+      "ligand_atom": "NC",
+      "ligand_element": "N",
+      "distance": 2.901,
+      "solvent_accessible": true
+    },
+    {
+      "type": "hydrogen_bonds",
+      "residue": {
+        "name": "HIS",
+        "number": 175,
+        "chain": "A"
+      },
+      "protein_atom": "NE2",
+      "ligand_atom": "NB",
+      "ligand_element": "N",
+      "distance": 2.93,
+      "solvent_accessible": true
+    },
+    {
+      "type": "hydrogen_bonds",
+      "residue": {
+        "name": "ASN",
+        "number": 184,
+        "chain": "A"
+      },
+      "protein_atom": "ND2",
+      "ligand_atom": "O2A",
+      "ligand_element": "O",
+      "distance": 3.005,
+      "solvent_accessible": true
+    },
+    {
+      "type": "hydrogen_bonds",
+      "residue": {
+        "name": "HIS",
+        "number": 175,
+        "chain": "A"
+      },
+      "protein_atom": "NE2",
+      "ligand_atom": "ND",
+      "ligand_element": "N",
+      "distance": 3.029,
+      "solvent_accessible": true
+    },
+    {
+      "type": "hydrogen_bonds",
+      "residue": {
+        "name": "LYS",
+        "number": 179,
+        "chain": "A"
+      },
+      "protein_atom": "N",
+      "ligand_atom": "O2D",
+      "ligand_element": "O",
+      "distance": 3.037,
+      "solvent_accessible": true
+    },
+    {
+      "type": "hydrogen_bonds",
+      "residue": {
+        "name": "HIS",
+        "number": 175,
+        "chain": "A"
+      },
+      "protein_atom": "NE2",
+      "ligand_atom": "NA",
+      "ligand_element": "N",
+      "distance": 3.06,
+      "solvent_accessible": true
+    },
+    {
+      "type": "hydrogen_bonds",
+      "residue": {
+        "name": "TRP",
+        "number": 51,
+        "chain": "A"
+      },
+      "protein_atom": "NE1",
+      "ligand_atom": "NC",
+      "ligand_element": "N",
+      "distance": 3.157,
+      "solvent_accessible": false
+    },
+    {
+      "type": "hydrogen_bonds",
+      "residue": {
+        "name": "HIS",
+        "number": 181,
+        "chain": "A"
+      },
+      "protein_atom": "O",
+      "ligand_atom": "O1A",
+      "ligand_element": "O",
+      "distance": 3.195,
+      "solvent_accessible": true
+    },
+    {
+      "type": "hydrogen_bonds",
+      "residue": {
+        "name": "LYS",
+        "number": 179,
+        "chain": "A"
+      },
+      "protein_atom": "O",
+      "ligand_atom": "O2D",
+      "ligand_element": "O",
+      "distance": 3.312,
+      "solvent_accessible": true
+    },
+    {
+      "type": "hydrogen_bonds",
+      "residue": {
+        "name": "ARG",
+        "number": 48,
+        "chain": "A"
+      },
+      "protein_atom": "NH1",
+      "ligand_atom": "NA",
+      "ligand_element": "N",
+      "distance": 3.375,
+      "solvent_accessible": true
+    },
+    {
+      "type": "hydrophobic",
+      "residue": {
+        "name": "ALA",
+        "number": 174,
+        "chain": "A"
+      },
+      "protein_atom": "CB",
+      "ligand_atom": "CAC",
+      "ligand_element": "C",
+      "distance": 3.432,
+      "solvent_accessible": false
+    },
+    {
+      "type": "hydrophobic",
+      "residue": {
+        "name": "PRO",
+        "number": 145,
+        "chain": "A"
+      },
+      "protein_atom": "CG",
+      "ligand_atom": "CAB",
+      "ligand_element": "C",
+      "distance": 3.577,
+      "solvent_accessible": false
+    },
+    {
+      "type": "hydrophobic",
+      "residue": {
+        "name": "ALA",
+        "number": 147,
+        "chain": "A"
+      },
+      "protein_atom": "CA",
+      "ligand_atom": "CMB",
+      "ligand_element": "C",
+      "distance": 3.58,
+      "solvent_accessible": false
+    },
+    {
+      "type": "hydrophobic",
+      "residue": {
+        "name": "LEU",
+        "number": 230,
+        "chain": "A"
+      },
+      "protein_atom": "CD1",
+      "ligand_atom": "CHB",
+      "ligand_element": "C",
+      "distance": 3.585,
+      "solvent_accessible": false
+    },
+    {
+      "type": "hydrophobic",
+      "residue": {
+        "name": "LEU",
+        "number": 171,
+        "chain": "A"
+      },
+      "protein_atom": "CB",
+      "ligand_atom": "CMC",
+      "ligand_element": "C",
+      "distance": 3.854,
+      "solvent_accessible": false
+    },
+    {
+      "type": "hydrophobic",
+      "residue": {
+        "name": "PRO",
+        "number": 44,
+        "chain": "A"
+      },
+      "protein_atom": "C",
+      "ligand_atom": "CMD",
+      "ligand_element": "C",
+      "distance": 3.997,
+      "solvent_accessible": false
+    },
+    {
+      "type": "ionic",
+      "residue": {
+        "name": "HIS",
+        "number": 181,
+        "chain": "A"
+      },
+      "protein_atom": "ND1",
+      "ligand_atom": "O2A",
+      "ligand_element": "O",
+      "distance": 2.677,
+      "solvent_accessible": true
+    },
+    {
+      "type": "ionic",
+      "residue": {
+        "name": "LYS",
+        "number": 179,
+        "chain": "A"
+      },
+      "protein_atom": "N",
+      "ligand_atom": "O2D",
+      "ligand_element": "O",
+      "distance": 3.037,
+      "solvent_accessible": true
+    },
+    {
+      "type": "ionic",
+      "residue": {
+        "name": "ARG",
+        "number": 48,
+        "chain": "A"
+      },
+      "protein_atom": "NH2",
+      "ligand_atom": "O2A",
+      "ligand_element": "O",
+      "distance": 4.746,
+      "solvent_accessible": true
+    },
+    {
+      "type": "pi_cation",
+      "residue": {
+        "name": "HIS",
+        "number": 175,
+        "chain": "A"
+      },
+      "protein_atom": "NE2",
+      "ligand_atom": "C4B",
+      "ligand_element": "C",
+      "distance": 3.556,
+      "solvent_accessible": true,
+      "note": "protein cation"
+    },
+    {
+      "type": "pi_cation",
+      "residue": {
+        "name": "ARG",
+        "number": 48,
+        "chain": "A"
+      },
+      "protein_atom": "NE",
+      "ligand_atom": "C4D",
+      "ligand_element": "C",
+      "distance": 3.652,
+      "solvent_accessible": true,
+      "note": "protein cation"
+    },
+    {
+      "type": "pi_cation",
+      "residue": {
+        "name": "LYS",
+        "number": 179,
+        "chain": "A"
+      },
+      "protein_atom": "N",
+      "ligand_atom": "C3D",
+      "ligand_element": "C",
+      "distance": 5.468,
+      "solvent_accessible": true,
+      "note": "protein cation"
+    },
+    {
+      "type": "pi_pi_stacking",
+      "residue": {
+        "name": "HIS",
+        "number": 175,
+        "chain": "A"
+      },
+      "protein_atom": "CE1",
+      "ligand_atom": "C4B",
+      "ligand_element": "C",
+      "distance": 3.507,
+      "solvent_accessible": true
+    },
+    {
+      "type": "pi_pi_stacking",
+      "residue": {
+        "name": "TRP",
+        "number": 51,
+        "chain": "A"
+      },
+      "protein_atom": "CZ2",
+      "ligand_atom": "C4B",
+      "ligand_element": "C",
+      "distance": 3.991,
+      "solvent_accessible": false
+    },
+    {
+      "type": "pi_pi_stacking",
+      "residue": {
+        "name": "PHE",
+        "number": 158,
+        "chain": "A"
+      },
+      "protein_atom": "CZ",
+      "ligand_atom": "C3B",
+      "ligand_element": "C",
+      "distance": 5.259,
+      "solvent_accessible": false
+    },
+    {
+      "type": "water_bridges",
+      "residue": {
+        "name": "ARG",
+        "number": 48,
+        "chain": "A"
+      },
+      "protein_atom": "NE",
+      "ligand_atom": "NA",
+      "ligand_element": "N",
+      "distance": 2.775,
+      "solvent_accessible": true,
+      "angle": 80.4,
+      "note": "via HOH 707 (2.77 + 2.69 Å)"
+    },
+    {
+      "type": "water_bridges",
+      "residue": {
+        "name": "GLY",
+        "number": 41,
+        "chain": "A"
+      },
+      "protein_atom": "O",
+      "ligand_atom": "O2D",
+      "ligand_element": "O",
+      "distance": 2.811,
+      "solvent_accessible": true,
+      "angle": 103.5,
+      "note": "via HOH 448 + HOH 421 (2.69 + 2.81 + 2.75 Å)"
+    },
+    {
+      "type": "water_bridges",
+      "residue": {
+        "name": "TRP",
+        "number": 51,
+        "chain": "A"
+      },
+      "protein_atom": "NE1",
+      "ligand_atom": "NB",
+      "ligand_element": "N",
+      "distance": 2.812,
+      "solvent_accessible": false,
+      "angle": 95.4,
+      "note": "via HOH 707 (2.81 + 2.79 Å)"
+    },
+    {
+      "type": "water_bridges",
+      "residue": {
+        "name": "ASP",
+        "number": 37,
+        "chain": "A"
+      },
+      "protein_atom": "OD2",
+      "ligand_atom": "O2D",
+      "ligand_element": "O",
+      "distance": 2.894,
+      "solvent_accessible": true,
+      "angle": 112.9,
+      "note": "via HOH 448 (2.69 + 2.89 Å)"
+    },
+    {
+      "type": "water_bridges",
+      "residue": {
+        "name": "VAL",
+        "number": 45,
+        "chain": "A"
+      },
+      "protein_atom": "N",
+      "ligand_atom": "O2D",
+      "ligand_element": "O",
+      "distance": 2.941,
+      "solvent_accessible": false,
+      "angle": 112.2,
+      "note": "via HOH 448 + HOH 421 (2.69 + 2.81 + 2.94 Å)"
+    },
+    {
+      "type": "water_bridges",
+      "residue": {
+        "name": "ASN",
+        "number": 184,
+        "chain": "A"
+      },
+      "protein_atom": "ND2",
+      "ligand_atom": "O2A",
+      "ligand_element": "O",
+      "distance": 2.993,
+      "solvent_accessible": true,
+      "angle": 79.1,
+      "note": "via HOH 431 + HOH 438 (2.78 + 2.83 + 2.99 Å)"
+    },
+    {
+      "type": "water_bridges",
+      "residue": {
+        "name": "ALA",
+        "number": 83,
+        "chain": "A"
+      },
+      "protein_atom": "O",
+      "ligand_atom": "O2A",
+      "ligand_element": "O",
+      "distance": 3.009,
+      "solvent_accessible": false,
+      "angle": 110.1,
+      "note": "via HOH 431 + HOH 496 (2.78 + 2.69 + 3.01 Å)"
+    },
+    {
+      "type": "water_bridges",
+      "residue": {
+        "name": "HIS",
+        "number": 52,
+        "chain": "A"
+      },
+      "protein_atom": "NE2",
+      "ligand_atom": "NA",
+      "ligand_element": "N",
+      "distance": 3.218,
+      "solvent_accessible": true,
+      "angle": 136.8,
+      "note": "via HOH 707 (2.77 + 3.22 Å)"
+    },
+    {
+      "type": "water_bridges",
+      "residue": {
+        "name": "PRO",
+        "number": 145,
+        "chain": "A"
+      },
+      "protein_atom": "O",
+      "ligand_atom": "NB",
+      "ligand_element": "N",
+      "distance": 3.231,
+      "solvent_accessible": false,
+      "angle": 108.6,
+      "note": "via HOH 503 + HOH 709 (3.23 + 2.69 + 2.81 Å)"
+    },
+    {
+      "type": "water_bridges",
+      "residue": {
+        "name": "GLY",
+        "number": 84,
+        "chain": "A"
+      },
+      "protein_atom": "O",
+      "ligand_atom": "O2A",
+      "ligand_element": "O",
+      "distance": 3.354,
+      "solvent_accessible": true,
+      "angle": 99.5,
+      "note": "via HOH 431 + HOH 438 (2.78 + 2.83 + 3.35 Å)"
+    },
+    {
+      "type": "water_bridges",
+      "residue": {
+        "name": "TYR",
+        "number": 36,
+        "chain": "A"
+      },
+      "protein_atom": "OH",
+      "ligand_atom": "O2D",
+      "ligand_element": "O",
+      "distance": 3.374,
+      "solvent_accessible": true,
+      "angle": 131.4,
+      "note": "via HOH 448 + HOH 471 (2.69 + 3.37 + 2.80 Å)"
+    }
+  ],
+  "residues": [
+    {
+      "name": "HIS",
+      "number": 175,
+      "chain": "A",
+      "solvent_accessible": true,
+      "n_contacts": 7,
+      "closest_distance": 2.901,
+      "types": [
+        "alkyl_pi",
+        "hydrogen_bonds",
+        "pi_cation",
+        "pi_pi_stacking"
+      ]
+    },
+    {
+      "name": "HIS",
+      "number": 181,
+      "chain": "A",
+      "solvent_accessible": true,
+      "n_contacts": 6,
+      "closest_distance": 2.677,
+      "types": [
+        "alkyl_pi",
+        "carbon_pi",
+        "hydrogen_bonds",
+        "ionic"
+      ]
+    },
+    {
+      "name": "TRP",
+      "number": 51,
+      "chain": "A",
+      "solvent_accessible": false,
+      "n_contacts": 5,
+      "closest_distance": 2.812,
+      "types": [
+        "alkyl_pi",
+        "carbon_pi",
+        "hydrogen_bonds",
+        "pi_pi_stacking",
+        "water_bridges"
+      ]
+    },
+    {
+      "name": "ARG",
+      "number": 48,
+      "chain": "A",
+      "solvent_accessible": true,
+      "n_contacts": 4,
+      "closest_distance": 2.775,
+      "types": [
+        "hydrogen_bonds",
+        "ionic",
+        "pi_cation",
+        "water_bridges"
+      ]
+    },
+    {
+      "name": "LYS",
+      "number": 179,
+      "chain": "A",
+      "solvent_accessible": true,
+      "n_contacts": 4,
+      "closest_distance": 3.037,
+      "types": [
+        "hydrogen_bonds",
+        "ionic",
+        "pi_cation"
+      ]
+    },
+    {
+      "name": "PRO",
+      "number": 145,
+      "chain": "A",
+      "solvent_accessible": false,
+      "n_contacts": 3,
+      "closest_distance": 3.231,
+      "types": [
+        "alkyl_pi",
+        "hydrophobic",
+        "water_bridges"
+      ]
+    },
+    {
+      "name": "ASN",
+      "number": 184,
+      "chain": "A",
+      "solvent_accessible": true,
+      "n_contacts": 2,
+      "closest_distance": 2.993,
+      "types": [
+        "hydrogen_bonds",
+        "water_bridges"
+      ]
+    },
+    {
+      "name": "ALA",
+      "number": 174,
+      "chain": "A",
+      "solvent_accessible": false,
+      "n_contacts": 2,
+      "closest_distance": 3.432,
+      "types": [
+        "alkyl_pi",
+        "hydrophobic"
+      ]
+    },
+    {
+      "name": "ALA",
+      "number": 147,
+      "chain": "A",
+      "solvent_accessible": false,
+      "n_contacts": 2,
+      "closest_distance": 3.58,
+      "types": [
+        "alkyl_pi",
+        "hydrophobic"
+      ]
+    },
+    {
+      "name": "LEU",
+      "number": 230,
+      "chain": "A",
+      "solvent_accessible": false,
+      "n_contacts": 2,
+      "closest_distance": 3.585,
+      "types": [
+        "alkyl_pi",
+        "hydrophobic"
+      ]
+    },
+    {
+      "name": "PHE",
+      "number": 158,
+      "chain": "A",
+      "solvent_accessible": false,
+      "n_contacts": 2,
+      "closest_distance": 3.94,
+      "types": [
+        "alkyl_pi",
+        "pi_pi_stacking"
+      ]
+    },
+    {
+      "name": "PRO",
+      "number": 44,
+      "chain": "A",
+      "solvent_accessible": false,
+      "n_contacts": 2,
+      "closest_distance": 3.997,
+      "types": [
+        "alkyl_pi",
+        "hydrophobic"
+      ]
+    },
+    {
+      "name": "SER",
+      "number": 185,
+      "chain": "A",
+      "solvent_accessible": true,
+      "n_contacts": 1,
+      "closest_distance": 2.651,
+      "types": [
+        "hydrogen_bonds"
+      ]
+    },
+    {
+      "name": "GLY",
+      "number": 41,
+      "chain": "A",
+      "solvent_accessible": true,
+      "n_contacts": 1,
+      "closest_distance": 2.811,
+      "types": [
+        "water_bridges"
+      ]
+    },
+    {
+      "name": "ASP",
+      "number": 37,
+      "chain": "A",
+      "solvent_accessible": true,
+      "n_contacts": 1,
+      "closest_distance": 2.894,
+      "types": [
+        "water_bridges"
+      ]
+    },
+    {
+      "name": "VAL",
+      "number": 45,
+      "chain": "A",
+      "solvent_accessible": false,
+      "n_contacts": 1,
+      "closest_distance": 2.941,
+      "types": [
+        "water_bridges"
+      ]
+    },
+    {
+      "name": "ALA",
+      "number": 83,
+      "chain": "A",
+      "solvent_accessible": false,
+      "n_contacts": 1,
+      "closest_distance": 3.009,
+      "types": [
+        "water_bridges"
+      ]
+    },
+    {
+      "name": "HIS",
+      "number": 52,
+      "chain": "A",
+      "solvent_accessible": true,
+      "n_contacts": 1,
+      "closest_distance": 3.218,
+      "types": [
+        "water_bridges"
+      ]
+    },
+    {
+      "name": "GLY",
+      "number": 84,
+      "chain": "A",
+      "solvent_accessible": true,
+      "n_contacts": 1,
+      "closest_distance": 3.354,
+      "types": [
+        "water_bridges"
+      ]
+    },
+    {
+      "name": "TYR",
+      "number": 36,
+      "chain": "A",
+      "solvent_accessible": true,
+      "n_contacts": 1,
+      "closest_distance": 3.374,
+      "types": [
+        "water_bridges"
+      ]
+    },
+    {
+      "name": "LEU",
+      "number": 171,
+      "chain": "A",
+      "solvent_accessible": false,
+      "n_contacts": 1,
+      "closest_distance": 3.854,
+      "types": [
+        "hydrophobic"
+      ]
+    },
+    {
+      "name": "TYR",
+      "number": 187,
+      "chain": "A",
+      "solvent_accessible": true,
+      "n_contacts": 1,
+      "closest_distance": 3.981,
+      "types": [
+        "alkyl_pi"
+      ]
+    },
+    {
+      "name": "PHE",
+      "number": 264,
+      "chain": "A",
+      "solvent_accessible": false,
+      "n_contacts": 1,
+      "closest_distance": 4.016,
+      "types": [
+        "alkyl_pi"
+      ]
+    },
+    {
+      "name": "PHE",
+      "number": 260,
+      "chain": "A",
+      "solvent_accessible": false,
+      "n_contacts": 1,
+      "closest_distance": 4.101,
+      "types": [
+        "alkyl_pi"
+      ]
+    },
+    {
+      "name": "ASP",
+      "number": 146,
+      "chain": "A",
+      "solvent_accessible": true,
+      "n_contacts": 1,
+      "closest_distance": 4.808,
+      "types": [
+        "donor_pi"
+      ]
+    },
+    {
+      "name": "MET",
+      "number": 172,
+      "chain": "A",
+      "solvent_accessible": false,
+      "n_contacts": 1,
+      "closest_distance": 5.144,
+      "types": [
+        "alkyl_pi"
+      ]
+    },
+    {
+      "name": "LEU",
+      "number": 177,
+      "chain": "A",
+      "solvent_accessible": false,
+      "n_contacts": 1,
+      "closest_distance": 5.162,
+      "types": [
+        "alkyl_pi"
+      ]
+    },
+    {
+      "name": "VAL",
+      "number": 47,
+      "chain": "A",
+      "solvent_accessible": false,
+      "n_contacts": 1,
+      "closest_distance": 5.214,
+      "types": [
+        "alkyl_pi"
+      ]
+    }
+  ],
+  "interaction_score": {
+    "score": -12.390000343322754,
+    "dG_estimated": -12.390000343322754,
+    "breakdown": {
+      "hydrogen_bonds": {
+        "unique_residues": 7,
+        "weight": -1.2,
+        "contribution_kcal_mol": -6.449999809265137
+      },
+      "ionic": {
+        "unique_residues": 3,
+        "weight": -1.8,
+        "contribution_kcal_mol": -4.28000020980835
+      },
+      "pi_pi_stacking": {
+        "unique_residues": 3,
+        "weight": -0.7,
+        "contribution_kcal_mol": -1.4199999570846558
+      },
+      "pi_cation": {
+        "unique_residues": 3,
+        "weight": -0.65,
+        "contribution_kcal_mol": -1.309999942779541
+      },
+      "hydrophobic": {
+        "unique_residues": 6,
+        "weight": -0.3,
+        "contribution_kcal_mol": -1.1399999856948853
+      },
+      "carbon_pi": {
+        "unique_residues": 2,
+        "weight": -0.25,
+        "contribution_kcal_mol": -0.5
+      },
+      "donor_pi": {
+        "unique_residues": 1,
+        "weight": -0.2,
+        "contribution_kcal_mol": -0.07000000029802322
+      },
+      "alkyl_pi": {
+        "unique_residues": 15,
+        "weight": -0.2,
+        "contribution_kcal_mol": -2.109999895095825
+      },
+      "rotatable_bond_penalty": {
+        "unique_residues": 4,
+        "weight": 0.5,
+        "contribution_kcal_mol": 2.0
+      }
+    },
+    "calibrated": false,
+    "interpretation": "Empirical interaction score on a kcal/mol scale. It is not calibrated against measured affinities and is not a predicted binding free energy.",
+    "note": "Use it to compare poses or close analogues of the same ligand, not to judge absolute binding strength. For affinities use FEP, MM-GBSA or experiment."
+  }
+}

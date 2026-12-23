@@ -1,0 +1,236 @@
+name: Publish to PyPI
+
+# Builds precompiled cross-platform wheels bundling the zero-dependency Rust
+# `pandamap-engine` binary (Linux x86_64/aarch64 static musl, macOS arm64/x86_64,
+# Windows x86_64) plus the source distribution, then uploads to PyPI via
+# Trusted Publishing when a GitHub Release is published.
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+jobs:
+  build-wheels:
+    name: Build wheel (${{ matrix.platform_tag }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-24.04
+            rust_target: x86_64-unknown-linux-musl
+            platform_tag: manylinux_2_17_x86_64
+            install_musl: true
+            smoke_test: true
+          - os: ubuntu-24.04-arm
+            rust_target: aarch64-unknown-linux-musl
+            platform_tag: manylinux_2_17_aarch64
+            install_musl: true
+            smoke_test: true
+          - os: macos-15
+            rust_target: aarch64-apple-darwin
+            platform_tag: macosx_11_0_arm64
+            extra_rust_target: x86_64-apple-darwin
+            extra_platform_tag: macosx_10_12_x86_64
+            install_musl: false
+            smoke_test: true
+          - os: windows-latest
+            rust_target: x86_64-pc-windows-msvc
+            platform_tag: win_amd64
+            install_musl: false
+            smoke_test: true
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.rust_target }}
+
+      - name: Install musl-tools (Linux)
+        if: matrix.install_musl
+        run: sudo apt-get update && sudo apt-get install -y musl-tools
+
+      - name: Install build tools
+        run: python -m pip install --upgrade pip build wheel
+
+      - name: Build platform wheel with bundled Rust engine
+        run: >
+          python scripts/build_platform_wheel.py
+          --rust-target ${{ matrix.rust_target }}
+          --platform-tag ${{ matrix.platform_tag }}
+          --outdir dist
+
+      - name: Cross-compile companion macOS x86_64 wheel on same runner
+        if: matrix.extra_rust_target != ''
+        run: |
+          rustup target add ${{ matrix.extra_rust_target }}
+          python scripts/build_platform_wheel.py \
+            --rust-target ${{ matrix.extra_rust_target }} \
+            --platform-tag ${{ matrix.extra_platform_tag }} \
+            --outdir dist
+
+      - name: Smoke-test standalone wheel outside repository
+        if: matrix.smoke_test
+        shell: bash
+        run: |
+          python -m venv smoke_venv
+          if [ -f smoke_venv/Scripts/python.exe ]; then
+            PY="$(pwd)/smoke_venv/Scripts/python.exe"
+          else
+            PY="$(pwd)/smoke_venv/bin/python"
+          fi
+          "$PY" -m pip install --upgrade pip
+          "$PY" -m pip install dist/*${{ matrix.platform_tag }}.whl
+          "$PY" -c "
+          import os, subprocess, tempfile, pandamap
+          from pandamap.rust_engine import find_rust_engine
+          pdb = os.path.abspath('example/1m17.pdb')
+          os.chdir(tempfile.gettempdir())
+          exe = find_rust_engine(auto_build=False)
+          print('Bundled engine:', exe)
+          assert exe and 'pandamap' in exe and 'bin' in exe, f'Missing bundled engine: {exe}'
+          with tempfile.TemporaryDirectory() as td:
+              xtc = os.path.join(td, 't.xtc')
+              subprocess.run([exe, 'make-xtc', '--topology', pdb, '--output', xtc, '--frames', '5', '--dt-ps', '100', '--jitter', '0.2'], check=True)
+              res = pandamap.analyze_md_trajectory(pdb, traj_file=xtc, output_dir=os.path.join(td, 'out'), ligand_resname='AQ4', diagrams=(), movie=True, chord_movie=True, movie_frames=4, dpi=72)
+              assert os.path.isfile(res['occupancy_map_png'])
+              assert os.path.isfile(res['chord_html'])
+              assert os.path.isfile(res['movie_file'])
+              assert os.path.isfile(res['chord_movie_file'])
+              nc = os.path.join(td, 't.nc')
+              subprocess.run([exe, 'make-nc', '--topology', pdb, '--output', nc, '--frames', '4', '--dt-ps', '100', '--jitter', '0.2'], check=True)
+              res_nc = pandamap.analyze_md_trajectory(pdb, traj_file=nc, output_dir=os.path.join(td, 'out_nc'), ligand_resname='AQ4', diagrams=(), write_timeline=False, write_occupancy_map=False, write_chord=False)
+              assert res_nc['n_frames'] == 4
+              dcd = os.path.join(td, 't.dcd')
+              subprocess.run([exe, 'make-dcd', '--topology', pdb, '--output', dcd, '--frames', '4', '--dt-ps', '250', '--jitter', '0.15'], check=True)
+              res_dcd = pandamap.analyze_openmm_trajectory(pdb, traj_file=dcd, output_dir=os.path.join(td, 'out_dcd'), ligand_resname='AQ4', diagrams=(), write_timeline=False, write_occupancy_map=False, write_chord=False)
+              assert res_dcd['n_frames'] == 4
+              m = pandamap.HybridProtLigMapper(pdb, ligand_resname='AQ4')
+              m.detect_interactions()
+              assert pandamap.validate(m)['contacts'] > 0
+              # Separate receptor + SDF ligand smoke test
+              lig_sdf = os.path.join(td, 'aq4.sdf')
+              with open(lig_sdf, 'w', encoding='utf-8') as sf:
+                  sf.write('AQ4\n  smoke\n\n%3d  0  0  0  0  0  0  0  0  0999 V2000\n' % len(m.ligand_atoms))
+                  for a in m.ligand_atoms:
+                      el = (a.element or 'C').strip().upper()
+                      el = el[0] + el[1:].lower() if len(el) > 1 else el
+                      sf.write('%10.4f%10.4f%10.4f %-3s 0  0  0  0  0  0  0  0  0  0  0  0\n' % (a.coord[0], a.coord[1], a.coord[2], el))
+                  sf.write('M  END\n' + chr(36) * 4 + '\n')
+              m_sep = pandamap.HybridProtLigMapper(pdb, ligand_file=lig_sdf)
+              m_sep.detect_interactions()
+              assert sum(len(v) for v in m_sep.interactions.values()) > 0
+              sec_p = os.path.join(td, 'sec.png')
+              atl_p = os.path.join(td, 'atl.png')
+              ene_p = os.path.join(td, 'ene.png')
+              lat_p = os.path.join(td, 'lat.png')
+              spc_p = os.path.join(td, 'spc.png')
+              pandamap.draw_pocket_section(m, output_file=sec_p, dpi=72)
+              pandamap.draw_pocket_atlas(m, output_file=atl_p, dpi=72)
+              assert pandamap.attribute_energies(m)['totals']['total'] < 0.0
+              pandamap.draw_energy_attribution(m, output_file=ene_p, dpi=72)
+              pandamap.draw_pocket_lattice(m, output_file=lat_p, dpi=72)
+              pandamap.draw_sar_spectrum(m, output_file=spc_p, dpi=72)
+              assert os.path.isfile(sec_p) and os.path.isfile(os.path.join(td, 'sec.html'))
+              assert os.path.isfile(atl_p) and os.path.isfile(os.path.join(td, 'atl.html'))
+              assert os.path.isfile(ene_p) and os.path.isfile(os.path.join(td, 'ene.html'))
+              assert os.path.isfile(lat_p)
+              assert os.path.isfile(spc_p) and os.path.isfile(os.path.join(td, 'spc.html'))
+              grw_p = os.path.join(td, 'grw.png')
+              str_p = os.path.join(td, 'str.png')
+              sel_p = os.path.join(td, 'sel.png')
+              mol_p = os.path.join(td, 'mol.png')
+              pandamap.draw_growth_map(m, output_file=grw_p, dpi=72)
+              pandamap.draw_torsion_strain(m, output_file=str_p, dpi=72)
+              pandamap.draw_selectivity_map(m, output_file=sel_p, dpi=72)
+              pandamap.draw_pocket_mollweide(m, output_file=mol_p, dpi=72)
+              assert os.path.isfile(grw_p) and os.path.isfile(os.path.join(td, 'grw.html'))
+              assert os.path.isfile(str_p) and os.path.isfile(os.path.join(td, 'str.html'))
+              assert os.path.isfile(sel_p) and os.path.isfile(os.path.join(td, 'sel.html'))
+              assert os.path.isfile(mol_p)
+              st_p = os.path.join(td, 'strata.png')
+              pl_p = os.path.join(td, 'peel.png')
+              xr_p = os.path.join(td, 'xray.png')
+              gf_p = os.path.join(td, 'strata.gif')
+              pf_p = os.path.join(td, 'peel.gif')
+              xf_p = os.path.join(td, 'xray.gif')
+              cn_p = os.path.join(td, 'cinema.html')
+              pandamap.draw_pocket_strata(m, output_file=st_p, dpi=72)
+              pandamap.draw_pocket_peel(m, output_file=pl_p, dpi=72)
+              pandamap.draw_pocket_xray(m, output_file=xr_p, dpi=72)
+              pandamap.render_strata_movie(m, output_file=gf_p, dpi=72, n_explode_frames=4, hold_frames=2, fps=8)
+              pandamap.render_peel_movie(m, output_file=pf_p, dpi=72, n_peel_frames=4, hold_frames=2, fps=8)
+              pandamap.render_xray_movie(m, output_file=xf_p, dpi=72, n_scan_planes=5, hold_frames=2, fps=8)
+              pandamap.write_cinema_html(m, output_file=cn_p)
+              assert os.path.isfile(st_p) and os.path.isfile(os.path.join(td, 'strata.html'))
+              assert os.path.isfile(pl_p)
+              assert os.path.isfile(xr_p) and os.path.isfile(os.path.join(td, 'xray.html'))
+              assert os.path.isfile(gf_p) and os.path.getsize(gf_p) > 2000
+              assert os.path.isfile(pf_p) and os.path.getsize(pf_p) > 2000
+              assert os.path.isfile(xf_p) and os.path.getsize(xf_p) > 2000
+              assert os.path.isfile(cn_p) and 'residue_labels' in open(cn_p, encoding='utf-8').read()
+              esp_p = os.path.join(td, 'esp.png')
+              tun_p = os.path.join(td, 'tunnel.png')
+              wir_p = os.path.join(td, 'wiring.png')
+              de_p = os.path.join(td, 'diff_e.png')
+              cmp_p = os.path.join(td, 'campaign.png')
+              pandamap.draw_esp_map(m, output_file=esp_p, dpi=72)
+              pandamap.draw_escape_tunnel(m, output_file=tun_p, dpi=72)
+              pandamap.draw_wiring_diagram(m, output_file=wir_p, dpi=72)
+              pandamap.draw_diff_energy(m, m_sep, output_file=de_p, dpi=72)
+              pandamap.draw_campaign_sar([('A', m, -9.5), ('B', m_sep, -9.1)], output_file=cmp_p, dpi=72)
+              assert os.path.isfile(esp_p) and os.path.isfile(os.path.join(td, 'esp.html'))
+              assert os.path.isfile(tun_p) and os.path.isfile(wir_p)
+              assert os.path.isfile(de_p) and os.path.isfile(cmp_p)
+          print('Standalone wheel smoke test passed!')
+          "
+          rm -rf smoke_venv
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist-${{ matrix.platform_tag }}
+          path: dist/*.whl
+
+  build-sdist:
+    name: Build source distribution
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build sdist
+        run: python -m pip install --upgrade build && python -m build --sdist --outdir dist
+      - name: Check the version matches the release tag
+        if: github.event_name == 'release'
+        run: |
+          version=$(python -c "import tomllib;print(tomllib.load(open('pyproject.toml','rb'))['project']['version'])")
+          test "v$version" = "${GITHUB_REF_NAME}" || { echo "pyproject version $version does not match tag ${GITHUB_REF_NAME}"; exit 1; }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist-sdist
+          path: dist/*.tar.gz
+
+  publish:
+    name: Publish to PyPI
+    needs: [build-wheels, build-sdist]
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      id-token: write
+      contents: read
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: dist-*
+          merge-multiple: true
+          path: dist
+      - name: List distribution files
+        run: ls -lh dist/
+      - name: Publish
+        uses: pypa/gh-action-pypi-publish@release/v1
