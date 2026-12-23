@@ -1,0 +1,8 @@
+# Upstream PandaMap clone: not this project's own code
+PandaMap/** linguist-vendored=true
+
+# Generated interactive viewers in the example outputs
+example/**/*.html linguist-generated=true
+
+# Notebooks are documentation, not the project's language
+*.ipynb linguist-documentation=true
