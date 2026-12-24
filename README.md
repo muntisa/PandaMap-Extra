@@ -29,9 +29,9 @@
 > [`example/`](example/).
 
 > **💡 Development note:** the PandaMap-Extra extension in this repository was
-> created with [OpenCode](https://opencode.ai) and the
+> created with [OpenCode](https://opencode.ai) using the
 > [SubQ Savant 1.4 Free](https://opencode.ai/data/subquadratic/subq-savant-1-4)
-> and Hy4.1 flash Free models.
+> and [Hy4.1 flash Free](https://opencode.ai/data/tencent/hy4-1-flash) models.
 
 PandaMap reads a protein–ligand complex (PDB, mmCIF or PDBQT) — or a **separate
 protein receptor and docked ligand file** (`.pdbqt`, `.sdf`/`.mol` V2000 & V3000,
