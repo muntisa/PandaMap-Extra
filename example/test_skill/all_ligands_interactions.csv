@@ -1,0 +1,11 @@
+﻿ligand,pose,docking_score,interaction_type,interaction_label,protein_residue,protein_residue_one_letter,protein_resnum,protein_chain,protein_atom,ligand_atom,ligand_element,distance_A
+L1,1,-8.445,hydrophobic,Hydrophobic,PRO,P,312,A,CB,C12,C,3.57
+L1,1,-8.445,hydrogen_bonds,Hydrogen bond,LYS,K,315,A,NZ,O,O,3.13
+L1,1,-8.445,alkyl_pi,Alkyl–π,PHE,F,316,A,CD1,C22,C,4.23
+L1,1,-8.445,hydrophobic,Hydrophobic,PHE,F,316,A,CA,C22,C,3.46
+L1,1,-8.445,hydrophobic,Hydrophobic,LEU,L,393,A,CD2,C12,C,3.11
+L2,1,-7.349,alkyl_pi,Alkyl–π,PHE,F,153,A,CE2,C13,C,3.49
+L2,1,-7.349,alkyl_pi,Alkyl–π,TYR,Y,236,A,CD1,C9,C,3.37
+L3,1,-6.937,hydrophobic,Hydrophobic,MET,M,284,A,CB,C7,C,3.54
+L3,1,-6.937,hydrophobic,Hydrophobic,VAL,V,297,A,CG2,C7,C,3.39
+L3,1,-6.937,hydrophobic,Hydrophobic,ILE,I,314,A,CG2,C18,C,3.58

@@ -1,0 +1,20 @@
+AUTOMATED INTERPRETATION (PandaMap)
+
+==============================================================================
+OUTPUT SET : .
+Report     : VDR_L1_interactions_report.txt
+
+HEADER
+  Structure      VDR.pdbqt
+  Ligand file    L1.pdbqt (pose 1, -8.45 kcal/mol)
+  Ligand         L1 · chain L · residue 999
+  Composition    28 heavy atoms (C27 O) · 3 rings (0 aromatic)
+  Binding site   4 residues in chain A · 1 solvent-exposed
+  Contacts       5 across 3 interaction types
+
+KEY FINDINGS
+  • 1 hydrogen bond: K315 NZ···O at 3.13 Å (moderate, side chain).
+  • Largest share: hydrophobic contacts, 4 of 5 (80 %); then polar (1).
+  • Most contacts: F316 (2).
+  • 1 contact outside the typical distance range: hydrophobic L393 CD2···C12
+  3.11 Å.

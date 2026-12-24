@@ -183,6 +183,30 @@ Windows with PowerShell.
 - Verifies the expected folders/files and reports failed steps instead of
   claiming success.
 
+**Companion skill**
+
+The repository also ships a project skill at
+[`.opencode/skills/pandamap-extra-tools/SKILL.md`](.opencode/skills/pandamap-extra-tools/SKILL.md).
+OpenCode advertises it automatically for tasks involving the three `Extra/`
+scripts, so you can ask for a custom PyMOL render, three-ligand comparison or
+interpretation summary from any agent without switching to `pandamap-extra`.
+
+**Example: testing the `Extra/` tools with the Build agent**
+
+Select **Build** in the agent selector and paste this prompt. Naming
+`@pandamap-extra-tools` loads the skill explicitly; the task wording also
+matches its description, so Build discovers it automatically:
+
+```text
+@pandamap-extra-tools
+
+Using the PandaMap-Extra Extra/ tools, test the three-ligand sequence-track comparison (sequence_track_compare.py), headless PyMOL interaction rendering (render_interactions.py), and automated interpretation summary (summarize_interpretation.py) with example\L1.pdbqt, L2.pdbqt, L3.pdbqt and example\VDR.pdbqt, writing all outputs into example\test_skill.
+```
+
+Build then runs the three helpers with the local `.venv` and pose 1, writing the
+comparison CSVs and figure, the PyMOL renders and modified scenes, and the
+interpretation summaries into `example\test_skill`.
+
 **Notes**
 
 - It always uses the bundled `PandaMap/` clone and never reinstalls PandaMap

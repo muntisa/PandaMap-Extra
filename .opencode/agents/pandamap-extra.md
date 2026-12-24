@@ -28,6 +28,8 @@ project into its local `.venv` and to regenerate the outputs documented in
   command's error output instead of claiming success.
 - `README.md` is the authoritative description. If a command here and in the
   README differ, follow the README and tell the user.
+- For custom invocations of the three `Extra/` scripts (flags, output names,
+  rendering/comparison details), load the `pandamap-extra-tools` skill.
 
 ## 1. Install the project
 

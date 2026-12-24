@@ -1,0 +1,3 @@
+﻿ligand,pose,docking_score,interaction_type,interaction_label,protein_residue,protein_residue_one_letter,protein_resnum,protein_chain,protein_atom,ligand_atom,ligand_element,distance_A
+L2,1,-7.349,alkyl_pi,Alkyl–π,PHE,F,153,A,CE2,C13,C,3.49
+L2,1,-7.349,alkyl_pi,Alkyl–π,TYR,Y,236,A,CD1,C9,C,3.37

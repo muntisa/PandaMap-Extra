@@ -1,6 +1,6 @@
 # PandaMap scene: Contacts: VDR · L1
 # Run in PyMOL: File > Run Script (or: pymol <this file>)
-load example\pandamap_oneletter_exports\VDR_L1_interactions_pymol_complex.pdb, complex
+load ..\pandamap_oneletter_exports\VDR_L1_interactions_pymol_complex.pdb, complex
 hide everything
 show cartoon, complex
 color grey80, complex

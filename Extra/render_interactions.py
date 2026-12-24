@@ -55,14 +55,21 @@ def find_pymol() -> Path:
     return Path("pymol")
 
 
-def pml_path(path: Path) -> str:
+def pml_path(path: str | Path) -> str:
     """Format a path for a .pml command, quoting only when it has spaces."""
     text = str(path)
     return text if not any(char.isspace() for char in text) else f'"{text}"'
 
 
-def scene_lines(pml: Path, oneletter: bool = False) -> list[str]:
-    """Return the scene's commands, with load path and labels adjusted."""
+def scene_lines(
+    pml: Path, oneletter: bool = False, base_dir: Path | None = None
+) -> list[str]:
+    """Return the scene's commands, with load path and labels adjusted.
+
+    ``base_dir`` is the directory the generated scene runs from; relative load
+    paths are computed against it so the scene contains no absolute paths.
+    """
+    run_dir = (base_dir or pml.parent).resolve()
     lines: list[str] = []
     for line in pml.read_text(encoding="utf-8").splitlines():
         stripped = line.strip()
@@ -75,7 +82,8 @@ def scene_lines(pml: Path, oneletter: bool = False) -> list[str]:
                 candidate = Path(token)
                 local = pml.parent / candidate.name
                 if candidate.suffix.lower() in {".pdb", ".ent"} and local.exists():
-                    line = f"load {pml_path(local)}, complex"
+                    rel = os.path.relpath(local, run_dir)
+                    line = f"load {pml_path(rel)}, complex"
                     break
         # Use one-letter residue codes in labels when requested.
         if oneletter and lowered.startswith("label "):
@@ -126,9 +134,10 @@ def build_scene(
     oneletter: bool = False,
     label_size: float = 12.0,
     label_offset: tuple[float, float, float] = (0.0, 1.5, 4.0),
+    base_dir: Path | None = None,
 ) -> str:
     """Return the interaction-view .pml text."""
-    lines = with_zoom(scene_lines(pml, oneletter), zoom)
+    lines = with_zoom(scene_lines(pml, oneletter, base_dir), zoom)
     lines.extend(label_style(label_size, label_offset))
     lines.append(
         f"png {png_name}, width={width}, height={height}, dpi={dpi}, ray=1"
@@ -154,9 +163,10 @@ def build_plain_scene(
     width: int,
     height: int,
     dpi: int,
+    base_dir: Path | None = None,
 ) -> str:
     """Return a .pml text that shows only the target and the ligand."""
-    lines = [line for line in scene_lines(pml) if keep_plain_line(line)]
+    lines = [line for line in scene_lines(pml, base_dir=base_dir) if keep_plain_line(line)]
     lines = with_zoom(lines, zoom)
     lines.append(
         f"png {png_name}, width={width}, height={height}, dpi={dpi}, ray=1"
@@ -171,7 +181,7 @@ def png_name_for(out: Path) -> str:
     return out.name
 
 
-def render(pymol: Path, out: Path, build: Callable[[str], str]) -> int:
+def render(pymol: Path, out: Path, build: Callable[[str, Path], str]) -> int:
     """Write the generated scene next to ``out`` and run PyMOL on it."""
     png_name = png_name_for(out)
     png_tmp = out.parent / png_name
@@ -179,7 +189,7 @@ def render(pymol: Path, out: Path, build: Callable[[str], str]) -> int:
 
     # Keep the original scene: write the modified copy next to the output.
     scene_path = out.with_name(out.stem + "_modified.pml")
-    scene_path.write_text(build(png_name), encoding="utf-8")
+    scene_path.write_text(build(png_name, out.parent), encoding="utf-8")
     print(f"Wrote {scene_path}")
 
     cmd = [str(pymol), "-cq", str(scene_path)]
@@ -239,14 +249,14 @@ def main(argv: list[str] | None = None) -> int:
     plain_out = (args.plain_out.resolve() if args.plain_out
                  else pml.with_name(pml.stem + "_plain.png"))
 
-    jobs: list[tuple[Path, Callable[[str], str]]] = [
-        (out, lambda png: build_scene(
+    jobs: list[tuple[Path, Callable[[str, Path], str]]] = [
+        (out, lambda png, base: build_scene(
             pml, args.zoom, png, args.width, args.height, args.dpi,
-            args.oneletter, args.label_size, tuple(args.label_offset))),
+            args.oneletter, args.label_size, tuple(args.label_offset), base)),
     ]
     if not args.no_plain:
-        jobs.append((plain_out, lambda png: build_plain_scene(
-            pml, args.zoom, png, args.width, args.height, args.dpi)))
+        jobs.append((plain_out, lambda png, base: build_plain_scene(
+            pml, args.zoom, png, args.width, args.height, args.dpi, base)))
 
     for out, _ in jobs:
         out.parent.mkdir(parents=True, exist_ok=True)
