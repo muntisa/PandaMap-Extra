@@ -16,8 +16,9 @@
 > [**PandaMap v4.15.0**](https://github.com/pritampanda15/PandaMap) (upstream
 > commit `c0eb87f`). It adds **one-letter residue notation**, a **Vina/GNINA
 > PDBQT reader fix**, **ligand display names taken from the file name**,
-> **automated interpretation summaries** and a **three-ligand sequence-track
-> comparison**. Everything runs with the local `.venv`.
+> **automated interpretation summaries**, a **three-ligand sequence-track
+> comparison** and **headless PyMOL scene rendering**. Everything runs with the
+> local `.venv`.
 >
 > The worked example is the vitamin D receptor **`VDR.pdbqt`** with the three
 > docked ligands **`L1.pdbqt`**, **`L2.pdbqt`** and **`L3.pdbqt`**, all in
@@ -48,6 +49,7 @@ the command line or from Python.
 - [Text report and automated interpretation summary](#text-report-and-automated-interpretation-summary)
 - [One-letter amino-acid notation](#one-letter-amino-acid-notation)
 - [Three-ligand sequence-track comparison](#three-ligand-sequence-track-comparison)
+- [Rendering PyMOL interaction scenes](#rendering-pymol-interaction-scenes)
 - [PDBQT reader fix and ligand display names](#pdbqt-reader-fix-and-ligand-display-names)
 - [Modified files in PandaMap-Extra](#modified-files-in-pandamap-extra)
 - [Diagram suites](#diagram-suites)
@@ -91,10 +93,12 @@ python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install ".\PandaMap[full]"
 ```
 
-`[full]` adds the optional `rich` and `py3Dmol` extras. After installation the
-CLI is available as `.venv\Scripts\pandamap.exe`:
+`[full]` adds the optional `rich` and `py3Dmol` extras. Then install the pinned
+dependencies from `requirements.txt` (including `pymol-open-source` for headless
+PyMOL scene rendering):
 
 ```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
 .\.venv\Scripts\pandamap.exe --help
 ```
 
@@ -455,6 +459,89 @@ returns a non-zero exit code if the comparison fails.
 
 ---
 
+## Rendering PyMOL interaction scenes
+
+[`Extra/render_interactions.py`](Extra/render_interactions.py) renders a
+PandaMap PyMOL scene (`*_pymol.pml`, such as the `--export pymol` output in
+`example\pandamap_oneletter_exports\`) to PNG with the local headless
+**open-source PyMOL** (`pymol-open-source`, pinned in `requirements.txt`). It
+writes two 2000×1500 images at 300 dpi by default:
+
+- the **interaction view** — residue labels and contact dashes, zoomed out by a
+  configurable buffer around the ligand; labels are given a white outline,
+  lifted towards the viewer in camera space and connected back to each residue
+  by thin leader lines so they are not hidden behind the structure;
+- the **plain view** — only the cartoon target and the ligand, with everything
+  interaction-related (labels, `distance` dashes, pseudoatoms, site sticks)
+  removed.
+
+The original `.pml` is never modified: the scene's own `png` command is
+stripped, a `zoom <ligand>, <buffer>` is inserted after `orient`, its `load`
+path is redirected to the complex PDB next to the scene when one exists, and a
+copy named `<output-stem>_modified.pml` is written next to each PNG and used
+for the render.
+
+### Ready-made BAT for the VDR example
+
+[`run_render_interactions.bat`](run_render_interactions.bat) renders the
+exported `VDR · L1` scene with `--oneletter` into
+[`example/Render_Interactions/`](example/Render_Interactions):
+
+```bat
+run_render_interactions.bat
+```
+
+It runs:
+
+```powershell
+.\.venv\Scripts\python.exe Extra\render_interactions.py `
+    --pml example\pandamap_oneletter_exports\VDR_L1_interactions_pymol.pml `
+    --oneletter `
+    --out example\Render_Interactions\VDR_L1_interactions_pymol_zoomout.png `
+    --plain-out example\Render_Interactions\VDR_L1_interactions_pymol_plain.png
+```
+
+The BAT checks the local `.venv`, the script and the input scene before
+running, and returns a non-zero exit code if PyMOL fails.
+
+| Interaction view (`--oneletter`) | Plain target + ligand |
+|:---:|:---:|
+| <a href="example/Render_Interactions/VDR_L1_interactions_pymol_zoomout.png"><img src="example/Render_Interactions/VDR_L1_interactions_pymol_zoomout.png" width="420"></a> | <a href="example/Render_Interactions/VDR_L1_interactions_pymol_plain.png"><img src="example/Render_Interactions/VDR_L1_interactions_pymol_plain.png" width="420"></a> |
+| Residue labels (`P 312`, `K 315`, `F 316`, `L 393`) and contact dashes | Cartoon receptor and sticks-only ligand |
+
+### Arguments
+
+| Argument | Default | Description |
+|---|---|---|
+| `--pml` | `receptor_ligand1_interactions_pymol.pml` | Input PyMOL scene to render. Its `png` command is ignored and its `load` path is redirected to a local copy of the complex PDB when one exists next to the scene. |
+| `--zoom` | `8` | Zoom-out buffer in Angstroms around the ligand. Larger values show more of the surrounding protein; smaller values crop in tighter. |
+| `--out` | `<pml-stem>_zoomout.png` | Output PNG path for the interaction view. Defaults to the input scene's name, e.g. `x.pml` → `x_zoomout.png`. Parent folders are created automatically, and the modified scene is saved alongside it. |
+| `--plain-out` | `<pml-stem>_plain.png` | Output PNG path for the plain target+ligand view (no labels, no interaction dashes), e.g. `x.pml` → `x_plain.png`. |
+| `--no-plain` | off | Skip the plain target+ligand image and render only the interaction view. |
+| `--width` | `2000` | Output image width in pixels. |
+| `--height` | `1500` | Output image height in pixels. |
+| `--dpi` | `300` | Resolution recorded for the rendered image (affects ray-traced output size/quality). |
+| `--oneletter` | off | Label residues with one-letter amino acid codes (`P 312`) instead of three-letter names (`PRO 312`), matching PandaMap-Extra's `--residue-notation one-letter`. |
+| `--label-size` | `12` | Label font size in the interaction view. |
+| `--label-offset` | `0 1.5 4` | Label offset in camera space (`X Y Z`, Angstroms). The Z value moves labels towards the viewer so they are drawn in front of the structure; X/Y shift them sideways/up. |
+| `--pymol` | auto-detected | Path to the PyMOL executable. By default it uses `.venv\Scripts\pymol.exe` (checking the script folder and the project root), falling back to `pymol` on `PATH`. |
+| `-h`, `--help` | – | Show the help message and exit. |
+
+More examples:
+
+```powershell
+# Wider view
+.\.venv\Scripts\python.exe Extra\render_interactions.py --zoom 15 --out wider.png
+
+# Larger image, tighter view
+.\.venv\Scripts\python.exe Extra\render_interactions.py --zoom 4 --width 3000 --height 2250
+
+# Interaction view only, smaller labels shifted further towards the viewer
+.\.venv\Scripts\python.exe Extra\render_interactions.py --no-plain --label-size 10 --label-offset 0 2 5
+```
+
+---
+
 ## PDBQT reader fix and ligand display names
 
 ### Vina/GNINA PDBQT atom-name collision (`structure_io.py`)
@@ -689,8 +776,10 @@ Real exports in
 | Text report | [`VDR_L1_interactions_report.txt`](example/pandamap_oneletter_exports/VDR_L1_interactions_report.txt) |
 | Interpretation summary | [`interpretation_summary.txt`](example/pandamap_oneletter_exports/interpretation_summary.txt) |
 
-Generating the scripts needs no extra software; *rendering* the ChimeraX and
-PyMOL scenes would require those viewers.
+Generating the scripts needs no extra software. The PyMOL scene can be rendered
+headlessly to PNG with [`Extra/render_interactions.py`](#rendering-pymol-interaction-scenes)
+(or [`run_render_interactions.bat`](run_render_interactions.bat)); rendering the
+ChimeraX scene requires ChimeraX.
 
 ### Docking campaign and SAR landscape
 
@@ -837,7 +926,12 @@ The 14 steps and their output folders:
 | 14 | Dark style + pocket contour + nearby + strict H-bond | `pandamap_oneletter_styles\` |
 
 After step 14 the script calls `Extra\summarize_interpretation.py`, which writes
-the interpretation summaries. The pose list for the example is
+the interpretation summaries. To render the PyMOL scene exported in step 13,
+run [`run_render_interactions.bat`](run_render_interactions.bat), which writes
+the interaction and plain views with one-letter labels to
+`example\Render_Interactions\`.
+
+The pose list for the example is
 [`example/pandamap_pose_list.txt`](example/pandamap_pose_list.txt):
 
 ```
@@ -1199,6 +1293,10 @@ same number (also under the old key `dG_estimated`).
   changes.)
 - **`--compare` fails**: it needs a fully merged second complex, not a bare
   multi-pose PDBQT. Merge it first with `merge_protein_ligand()`.
+- **PyMOL rendering fails / `pymol.exe` not found**: install the pinned
+  dependencies with `.\.venv\Scripts\python.exe -m pip install -r requirements.txt`
+  (provides `pymol-open-source`), or pass `--pymol PATH` to
+  `Extra\render_interactions.py`.
 - **Anything else**: rerun with `--debug` for the full traceback.
 
 ---

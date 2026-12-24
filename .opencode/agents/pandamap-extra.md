@@ -71,6 +71,7 @@ Run both scripts from the project root, one after the other:
 ```powershell
 .\generate_all.bat
 .\run_sequence_compare.bat
+.\run_render_interactions.bat
 ```
 
 - `generate_all.bat` runs 14 steps inside `example\` with `VDR.pdbqt` as the
@@ -80,6 +81,9 @@ Run both scripts from the project root, one after the other:
 - `run_sequence_compare.bat` writes the three-ligand sequence-track comparison
   for `L1`, `L2` and `L3` into
   `example\sequence_compare_VDR_L1_L2_L3\`.
+- `run_render_interactions.bat` renders the PyMOL scene from
+  `example\pandamap_oneletter_exports\` with `--oneletter` into
+  `example\Render_Interactions\` (interaction + plain PNGs and modified scenes).
 
 The full run can take several minutes. Give the shell command a generous
 timeout or run it in the background, and do not kill it just because it is
@@ -111,6 +115,7 @@ After a successful run, `example\` contains:
 | `pandamap_oneletter_styles\` (dark style + QC flags) | step 14 |
 | `pandamap_interpretation_summary.txt` and per-folder `interpretation_summary.txt` | final summary |
 | `sequence_compare_VDR_L1_L2_L3\` (CSVs + `sequence_track_comparison.png`) | `run_sequence_compare.bat` |
+| `Render_Interactions\` (2 PNGs + 2 `_modified.pml` scenes) | `run_render_interactions.bat` |
 
 Verify that the folders and key files exist before reporting success.
 

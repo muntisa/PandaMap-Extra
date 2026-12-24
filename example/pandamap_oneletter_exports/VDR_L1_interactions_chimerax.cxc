@@ -1,6 +1,6 @@
 # PandaMap scene: Contacts: VDR · L1
 # Run in ChimeraX: open this file (or: chimerax <this file>)
-open "D:\Projects\Syntenin\example\pandamap_oneletter_exports\VDR_L1_interactions_chimerax_complex.pdb"
+open "example\pandamap_oneletter_exports\VDR_L1_interactions_chimerax_complex.pdb"
 hide atoms
 show cartoons
 color lightgray target c
@@ -30,4 +30,4 @@ view /L:999 /A:312,315,316,393
 lighting soft
 graphics silhouettes true
 set bgColor white
-save "D:\Projects\Syntenin\example\pandamap_oneletter_exports\VDR_L1_interactions_chimerax.png" width 2000 supersample 3
+save "example\pandamap_oneletter_exports\VDR_L1_interactions_chimerax.png" width 2000 supersample 3

@@ -1,6 +1,6 @@
 # PandaMap scene: Contacts: VDR · L1
 # Run in PyMOL: File > Run Script (or: pymol <this file>)
-load "D:\Projects\Syntenin\example\pandamap_oneletter_exports\VDR_L1_interactions_pymol_complex.pdb", complex
+load "VDR_L1_interactions_pymol_complex.pdb", complex
 hide everything
 show cartoon, complex
 color grey80, complex
@@ -46,4 +46,4 @@ group pm_contacts, pm_*_*
 orient pm_ligand
 set bg_rgb, [1.000, 1.000, 1.000]
 set ray_opaque_background, 1
-png "D:\Projects\Syntenin\example\pandamap_oneletter_exports\VDR_L1_interactions_pymol.png", width=2000, height=1500, dpi=300, ray=1
+png "VDR_L1_interactions_pymol.png", width=2000, height=1500, dpi=300, ray=1

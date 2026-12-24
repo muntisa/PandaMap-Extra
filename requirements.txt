@@ -22,6 +22,9 @@ py3Dmol==3.0.0
 # README.md -> README.html preview
 Markdown==3.11.4
 
+# Headless PyMOL rendering of PandaMap .pml scenes (Extra/render_interactions.py)
+pymol-open-source==3.2.0a0.post5918
+
 # Optional tools (not installed by this file):
 # rdkit   # chemically accurate 2D layouts and --diagrams rdkit
 # dssp    # more accurate solvent accessibility (system package, not pip)

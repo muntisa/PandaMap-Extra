@@ -38,6 +38,7 @@ From the project root:
 ```powershell
 .\generate_all.bat
 .\run_sequence_compare.bat
+.\run_render_interactions.bat
 ```
 
 - `generate_all.bat` runs 14 steps in `example\` with `VDR.pdbqt`, `L1.pdbqt`
@@ -45,6 +46,9 @@ From the project root:
   `pandamap_oneletter*` folders and the interpretation summaries.
 - `run_sequence_compare.bat` writes the three-ligand comparison for L1/L2/L3 to
   `example\sequence_compare_VDR_L1_L2_L3\`.
+- `run_render_interactions.bat` renders the exported PyMOL scene with
+  `Extra\render_interactions.py --oneletter` to `example\Render_Interactions\`
+  (requires `pymol-open-source` from `requirements.txt`).
 - The full run takes several minutes. Use a generous timeout and do not kill it
   just because it is slow.
 - `generate_all.bat` deletes the previous `pandamap_oneletter*` folders in
