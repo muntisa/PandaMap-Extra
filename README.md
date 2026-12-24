@@ -8,26 +8,30 @@
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="License: MIT"></a>
   <a href=".opencode/agents/pandamap-extra.md"><img src="https://img.shields.io/badge/AI%20agent-ready-blueviolet" alt="AI agent ready"></a>
+  <a href=".opencode/skills/pandamap-extra-tools/SKILL.md"><img src="https://img.shields.io/badge/OpenCode%20skill-Extra%20tools-9c6ade" alt="OpenCode skill: Extra tools"></a>
   <a href="https://github.com/pritampanda15/PandaMap"><img src="https://img.shields.io/badge/based%20on-PandaMap%204.15.0-informational" alt="Based on PandaMap 4.15.0"></a>
     <a href="https://doi.org/10.5281/zenodo.25570664"><img src="https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25570664-blue" alt="DOI: 10.5281/zenodo.25570664"></a>
 </p>
 
-> **PandaMap-Extra** is an extension of
+> ✨ **PandaMap-Extra** is an extension of
 > [**PandaMap v4.15.0**](https://github.com/pritampanda15/PandaMap) (upstream
 > commit `c0eb87f`). It adds **one-letter residue notation**, a **Vina/GNINA
 > PDBQT reader fix**, **ligand display names taken from the file name**,
 > **automated interpretation summaries**, a **three-ligand sequence-track
 > comparison** and **headless PyMOL scene rendering**. Everything runs with the
-> local `.venv`.
+> local `.venv`. It also ships a local **OpenCode AI agent** and a **project
+> skill**, so an AI assistant can install the bundled patched version,
+> regenerate the documented examples, and run or customize the `Extra/`
+> helper scripts on request.
 >
 > The worked example is the vitamin D receptor **`VDR.pdbqt`** with the three
 > docked ligands **`L1.pdbqt`**, **`L2.pdbqt`** and **`L3.pdbqt`**, all in
 > [`example/`](example/).
 
-> **Development note:** the PandaMap-Extra extension in this repository was
+> **💡 Development note:** the PandaMap-Extra extension in this repository was
 > created with [OpenCode](https://opencode.ai) and the
 > [SubQ Savant 1.4 Free](https://opencode.ai/data/subquadratic/subq-savant-1-4)
-> model.
+> and Hy4.1 flash Free models.
 
 PandaMap reads a protein–ligand complex (PDB, mmCIF or PDBQT) — or a **separate
 protein receptor and docked ligand file** (`.pdbqt`, `.sdf`/`.mol` V2000 & V3000,
@@ -38,29 +42,29 @@ the command line or from Python.
 
 ---
 
-## Contents
+## 📋 Contents
 
-- [Example dataset](#example-dataset)
-- [Installation](#installation)
-- [Quick start](#quick-start)
-- [Using the local OpenCode agent](#using-the-local-opencode-agent)
-- [What you get](#what-you-get)
-- [The core diagrams](#the-core-diagrams)
-- [Text report and automated interpretation summary](#text-report-and-automated-interpretation-summary)
-- [One-letter amino-acid notation](#one-letter-amino-acid-notation)
-- [Three-ligand sequence-track comparison](#three-ligand-sequence-track-comparison)
-- [Rendering PyMOL interaction scenes](#rendering-pymol-interaction-scenes)
-- [PDBQT reader fix and ligand display names](#pdbqt-reader-fix-and-ligand-display-names)
-- [Modified files in PandaMap-Extra](#modified-files-in-pandamap-extra)
-- [Diagram suites](#diagram-suites)
-- [Reproducing everything](#reproducing-everything)
-- [Command-line reference](#command-line-reference)
-- [Python API](#python-api)
-- [How interactions are detected](#how-interactions-are-detected)
-- [Interaction score](#interaction-score)
-- [Troubleshooting](#troubleshooting)
-- [Citation](#citation)
-- [License](#license)
+- [🧪 Example dataset](#example-dataset)
+- [⚙️ Installation](#installation)
+- [🚀 Quick start](#quick-start)
+- [🤖 Using the local OpenCode agent](#using-the-local-opencode-agent)
+- [📦 What you get](#what-you-get)
+- [🎨 The core diagrams](#the-core-diagrams)
+- [📝 Text report and automated interpretation summary](#text-report-and-automated-interpretation-summary)
+- [🔤 One-letter amino-acid notation](#one-letter-amino-acid-notation)
+- [🧬 Three-ligand sequence-track comparison](#three-ligand-sequence-track-comparison)
+- [🖼️ Rendering PyMOL interaction scenes](#rendering-pymol-interaction-scenes)
+- [🩹 PDBQT reader fix and ligand display names](#pdbqt-reader-fix-and-ligand-display-names)
+- [📁 Modified files in PandaMap-Extra](#modified-files-in-pandamap-extra)
+- [🧩 Diagram suites](#diagram-suites)
+- [▶️ Reproducing everything](#reproducing-everything)
+- [💻 Command-line reference](#command-line-reference)
+- [🐍 Python API](#python-api)
+- [🔍 How interactions are detected](#how-interactions-are-detected)
+- [🧮 Interaction score](#interaction-score)
+- [🛠️ Troubleshooting](#troubleshooting)
+- [📚 Citation](#citation)
+- [⚖️ License](#license)
 
 ---
 
@@ -109,7 +113,7 @@ Two optional tools improve the output; PandaMap works without either:
 | RDKit | Chemically accurate 2D ligand layout (otherwise a projection of the 3D pose); needed for `--diagrams rdkit` | `conda install -c conda-forge rdkit` or `pip install rdkit` |
 | DSSP | More accurate solvent accessibility (otherwise a built-in estimate) | `brew install dssp` (macOS), `sudo apt-get install dssp` (Linux) |
 
-> **Keep `PandaMap/` and reinstall from it.** Reinstalling from the upstream
+> **⚠️ Keep `PandaMap/` and reinstall from it.** Reinstalling from the upstream
 > GitHub URL would restore the unpatched reader. If the venv is recreated, run
 > `pip install --force-reinstall --no-deps .\PandaMap` again.
 
@@ -157,10 +161,10 @@ already knows how this project is installed (local `.venv` +
 `requirements.txt`) and how to regenerate the outputs in this README, so you can
 ask for them in plain language instead of copying commands.
 
-**Prerequisites:** OpenCode installed, this folder opened as the project, and
+**✅ Prerequisites:** OpenCode installed, this folder opened as the project, and
 Windows with PowerShell.
 
-**How to use it**
+**🧭 How to use it**
 
 1. Open the project in OpenCode.
 2. Select **`pandamap-extra`** in the agent selector, or mention it in your
@@ -171,7 +175,7 @@ Windows with PowerShell.
    - `Only rerun the three-ligand sequence comparison.`
 4. Approve the shell commands if OpenCode asks for permission.
 
-**What the agent does**
+**🛠️ What the agent does**
 
 - Creates `.venv` if it is missing, upgrades pip, installs the bundled
   `.\PandaMap[full]` source, then `pip install -r requirements.txt`, and checks
@@ -183,7 +187,7 @@ Windows with PowerShell.
 - Verifies the expected folders/files and reports failed steps instead of
   claiming success.
 
-**Companion skill**
+**🧩 Companion skill**
 
 The repository also ships a project skill at
 [`.opencode/skills/pandamap-extra-tools/SKILL.md`](.opencode/skills/pandamap-extra-tools/SKILL.md).
@@ -191,7 +195,7 @@ OpenCode advertises it automatically for tasks involving the three `Extra/`
 scripts, so you can ask for a custom PyMOL render, three-ligand comparison or
 interpretation summary from any agent without switching to `pandamap-extra`.
 
-**Example: testing the `Extra/` tools with the Build agent**
+**🚀 Example: testing the `Extra/` tools with the Build agent**
 
 Select **Build** in the agent selector and paste this prompt. Naming
 `@pandamap-extra-tools` loads the skill explicitly; the task wording also
@@ -207,7 +211,7 @@ Build then runs the three helpers with the local `.venv` and pose 1, writing the
 comparison CSVs and figure, the PyMOL renders and modified scenes, and the
 interpretation summaries into `example\test_skill`.
 
-**Notes**
+**📌 Notes**
 
 - It always uses the bundled `PandaMap/` clone and never reinstalls PandaMap
   from the upstream URL, so the PDBQT reader fix and the one-letter notation are
@@ -280,7 +284,7 @@ colours from a JSON file. The dark-style variant for this example is
 
 ## Text report and automated interpretation summary
 
-### The text report (`--report`)
+### 📝 The text report (`--report`)
 
 An 80-column UTF-8 report with a header card, overview, **KEY FINDINGS**
 written as sentences, an interaction profile, one table per interaction type,
@@ -332,7 +336,7 @@ the real report for VDR + L1, shortened here (one-letter labels; see
   P312         hydrophobic   1    3.57 Å  ·        hydrophobic
 ```
 
-### Automated interpretation summary
+### 🧾 Automated interpretation summary
 
 PandaMap reports already contain a **KEY FINDINGS** section (and a
 **VALIDATION** section when `--validate` or a validation-enabled run is used).
@@ -465,7 +469,7 @@ and hydrophobic are both gray), the script resolves duplicates so every
 interaction type has a distinct colour. The CSVs are written as UTF-8 with BOM
 so Excel shows `π`/`–` correctly (pandas reads them normally too).
 
-### Ready-made BAT for the VDR example
+### 🧰 Ready-made BAT for the VDR example
 
 [`run_sequence_compare.bat`](run_sequence_compare.bat) runs the comparison on
 the files in `example\` without typing the full command:
@@ -505,7 +509,7 @@ path is redirected to the complex PDB next to the scene when one exists, and a
 copy named `<output-stem>_modified.pml` is written next to each PNG and used
 for the render.
 
-### Ready-made BAT for the VDR example
+### 🧰 Ready-made BAT for the VDR example
 
 [`run_render_interactions.bat`](run_render_interactions.bat) renders the
 exported `VDR · L1` scene with `--oneletter` into
@@ -533,7 +537,7 @@ running, and returns a non-zero exit code if PyMOL fails.
 | <a href="example/Render_Interactions/VDR_L1_interactions_pymol_zoomout.png"><img src="example/Render_Interactions/VDR_L1_interactions_pymol_zoomout.png" width="420"></a> | <a href="example/Render_Interactions/VDR_L1_interactions_pymol_plain.png"><img src="example/Render_Interactions/VDR_L1_interactions_pymol_plain.png" width="420"></a> |
 | Residue labels (`P 312`, `K 315`, `F 316`, `L 393`) and contact dashes | Cartoon receptor and sticks-only ligand |
 
-### Arguments
+### 🎛️ Arguments
 
 | Argument | Default | Description |
 |---|---|---|
@@ -568,7 +572,7 @@ More examples:
 
 ## PDBQT reader fix and ligand display names
 
-### Vina/GNINA PDBQT atom-name collision (`structure_io.py`)
+### 🩹 Vina/GNINA PDBQT atom-name collision (`structure_io.py`)
 
 Vina/GNINA-style PDBQT files often write a **bare element symbol** as every
 atom name (columns 13–16 are ` C  `, ` O  ` or ` H  ` for all atoms). BioPython
@@ -592,7 +596,7 @@ analysis detects its 5 contacts normally. A second dataset with the same
 generic atom names reproduced the same symptom and the same fix, confirming it
 was systematic for this style of Vina output rather than dataset-specific.
 
-### Ligand display names
+### 🏷️ Ligand display names
 
 Docking files usually store a generic residue name (`LIG` / `UNL`) for every
 atom. PandaMap-Extra uses the **file name without its extension** for all
@@ -615,7 +619,7 @@ chain `L`, residue `999`, even though the PDBQT residue name is generic.
 PandaMap-Extra is based on PandaMap `v4.15.0` (`c0eb87f`); the changes below are
 relative to that version. No test files were modified.
 
-### Files containing the one-letter notation changes (20)
+### 🔤 Files containing the one-letter notation changes (20)
 
 | File | Role in the one-letter feature |
 |---|---|
@@ -652,7 +656,7 @@ How the change is wired:
 - The 3D viewer selection fields still use the real PDB residue names, because
   they must match the atoms in the structure; only labels and tooltips change.
 
-### Other modified files
+### 📄 Other modified files
 
 These are **not** part of the one-letter feature:
 
@@ -671,7 +675,7 @@ A few of the 20 one-letter files (for example `core.py`, `pub_figure.py`,
 Every figure below is the real output for `VDR.pdbqt` + `L1.pdbqt` (pose 1,
 one-letter labels) from the `example/` folder.
 
-### Pharmacophore, contour, chord, matrix, sequence, flow, geometry, hydration
+### 🧩 Pharmacophore, contour, chord, matrix, sequence, flow, geometry, hydration
 
 ```powershell
 .\.venv\Scripts\pandamap.exe --protein example\VDR.pdbqt --ligand example\L1.pdbqt --pose 1 `
@@ -698,7 +702,7 @@ one-letter labels) from the `example/` folder.
 The first style in the list (`pharmacophore`) is written without a suffix; the
 others get their style name appended.
 
-### Tomographic section and 3-view atlas
+### 🗺️ Tomographic section and 3-view atlas
 
 Two zero-dependency 3D Connolly solvent-excluded-surface cross-section
 blueprints, each with a self-contained offline `.html` explorer:
@@ -714,7 +718,7 @@ blueprints, each with a self-contained offline `.html` explorer:
 | <a href="example/pandamap_oneletter_section_atlas/VDR_L1_interactions.png"><img src="example/pandamap_oneletter_section_atlas/VDR_L1_interactions.png" width="420"></a> | <a href="example/pandamap_oneletter_section_atlas/VDR_L1_interactions_atlas.png"><img src="example/pandamap_oneletter_section_atlas/VDR_L1_interactions_atlas.png" width="420"></a> |
 | PCA ligand-plane SES slice, lifted front lid, 2 Å depth contours, 1:1 canyon profile ([HTML](example/pandamap_oneletter_section_atlas/VDR_L1_interactions.html)) | XY bathymetric plan + 1:1 YZ/XZ elevations + enclosure telemetry ([HTML](example/pandamap_oneletter_section_atlas/VDR_L1_interactions_atlas.html)) |
 
-### Difference map and ΔΔE autopsy (L1 vs L2)
+### ⚖️ Difference map and ΔΔE autopsy (L1 vs L2)
 
 A difference map needs a second, fully merged complex. For the example,
 `L2.pdbqt` pose 1 is merged with `VDR.pdbqt` into `L2.pdb`:
@@ -732,7 +736,7 @@ A difference map needs a second, fully merged complex. For the example,
 | <a href="example/pandamap_oneletter_difference/VDR_L1_vs_L2_difference.png"><img src="example/pandamap_oneletter_difference/VDR_L1_vs_L2_difference.png" width="420"></a> | <a href="example/pandamap_oneletter_difference/VDR_L1_vs_L2_diff_energy.png"><img src="example/pandamap_oneletter_difference/VDR_L1_vs_L2_diff_energy.png" width="420"></a> |
 | Shared / L1-only / L2-only contacts on one layout | Per-atom and per-residue ΔΔE waterfall with cavity/steric volume change |
 
-### 3D viewer and Three.js cinema
+### 🎬 3D viewer and Three.js cinema
 
 ```powershell
 # Self-contained 3Dmol.js viewer (3Dmol.js embedded, works offline)
@@ -752,7 +756,7 @@ A difference map needs a second, fully merged complex. For the example,
 The `.html` files are the deliverables; the matching PNGs in those folders are
 the static diagrams written by the same run.
 
-### Publication plate
+### 📰 Publication plate
 
 ```powershell
 .\.venv\Scripts\pandamap.exe --protein example\VDR.pdbqt --ligand example\L1.pdbqt --pose 1 `
@@ -777,7 +781,7 @@ Journal presets are exact double-column widths: `nature` 183×146 mm
 `--pub-figure` a path ending in `.svg` or `.pdf` for vector output with editable
 text.
 
-### Exports
+### 📤 Exports
 
 ```powershell
 .\.venv\Scripts\pandamap.exe --protein example\VDR.pdbqt --ligand example\L1.pdbqt --pose 1 `
@@ -805,7 +809,7 @@ headlessly to PNG with [`Extra/render_interactions.py`](#rendering-pymol-interac
 (or [`run_render_interactions.bat`](run_render_interactions.bat)); rendering the
 ChimeraX scene requires ChimeraX.
 
-### Docking campaign and SAR landscape
+### 📊 Docking campaign and SAR landscape
 
 ```powershell
 .\.venv\Scripts\pandamap.exe --protein example\VDR.pdbqt --ligand example\L1.pdbqt `
@@ -822,7 +826,7 @@ ChimeraX scene requires ChimeraX.
 |:---:|:---:|:---:|:---:|
 | <a href="example/pandamap_oneletter_campaign/L1_pose1/L1_pose1_interactions.png"><img src="example/pandamap_oneletter_campaign/L1_pose1/L1_pose1_interactions.png" width="205"></a> | <a href="example/pandamap_oneletter_campaign/L1_pose2/L1_pose2_interactions.png"><img src="example/pandamap_oneletter_campaign/L1_pose2/L1_pose2_interactions.png" width="205"></a> | <a href="example/pandamap_oneletter_campaign/L1_pose3/L1_pose3_interactions.png"><img src="example/pandamap_oneletter_campaign/L1_pose3/L1_pose3_interactions.png" width="205"></a> | <a href="example/pandamap_oneletter_campaign/L1_pose4/L1_pose4_interactions.png"><img src="example/pandamap_oneletter_campaign/L1_pose4/L1_pose4_interactions.png" width="205"></a> |
 
-### Biophysics: ESP, escape tunnel, wiring
+### ⚡ Biophysics: ESP, escape tunnel, wiring
 
 ```powershell
 .\.venv\Scripts\pandamap.exe --protein example\VDR.pdbqt --ligand example\L1.pdbqt --pose 1 `
@@ -838,7 +842,7 @@ ChimeraX scene requires ChimeraX.
 The electrostatic complementarity plate and its sortable table are in
 [`VDR_L1_interactions.html`](example/pandamap_oneletter_biophys/VDR_L1_interactions.html).
 
-### Energy attribution, LIGSITE lattice and SAR spectrum
+### 🔋 Energy attribution, LIGSITE lattice and SAR spectrum
 
 ```powershell
 .\.venv\Scripts\pandamap.exe --protein example\VDR.pdbqt --ligand example\L1.pdbqt --pose 1 `
@@ -853,7 +857,7 @@ The electrostatic complementarity plate and its sortable table are in
 
 Interactive companions: [`VDR_L1_interactions.html`](example/pandamap_oneletter_energy/VDR_L1_interactions.html) (energy table) and [`VDR_L1_interactions_spectrum.html`](example/pandamap_oneletter_energy/VDR_L1_interactions_spectrum.html) (spectrum table).
 
-### Medicinal chemistry overlays: growth, strain, selectivity, Mollweide
+### 💊 Medicinal chemistry overlays: growth, strain, selectivity, Mollweide
 
 ```powershell
 .\.venv\Scripts\pandamap.exe --protein example\VDR.pdbqt --ligand example\L1.pdbqt --pose 1 `
@@ -873,7 +877,7 @@ Interactive companions: [`VDR_L1_interactions.html`](example/pandamap_oneletter_
 
 Interactive companions: [`growth`](example/pandamap_oneletter_medchem/VDR_L1_interactions.html) · [`strain`](example/pandamap_oneletter_medchem/VDR_L1_interactions_strain.html) · [`selectivity`](example/pandamap_oneletter_medchem/VDR_L1_interactions_selectivity.html).
 
-### Pocket stratigraphy, peel-back dome, X-ray tomography and GIF movies
+### 🎞️ Pocket stratigraphy, peel-back dome, X-ray tomography and GIF movies
 
 ```powershell
 .\.venv\Scripts\pandamap.exe --protein example\VDR.pdbqt --ligand example\L1.pdbqt --pose 1 `
@@ -895,7 +899,7 @@ and [`xray` CT Z-plane scrubber](example/pandamap_oneletter_movies/VDR_L1_intera
 are the companion pages. The GIFs are generated with Pillow, so no
 `ffmpeg` is required.
 
-### Three-ligand sequence comparison (VDR + L1 / L2 / L3)
+### 🧬 Three-ligand sequence comparison (VDR + L1 / L2 / L3)
 
 <p align="center">
   <a href="example/sequence_compare_VDR_L1_L2_L3/sequence_track_comparison.png"><img src="example/sequence_compare_VDR_L1_L2_L3/sequence_track_comparison.png" alt="Sequence-track comparison for VDR with ligands L1, L2 and L3" width="860"></a>
@@ -1131,7 +1135,7 @@ Other:
   -h, --help              Show help
 ```
 
-### Batch mode
+### 📑 Batch mode
 
 Give several files or a folder and PandaMap analyses each one, then writes two
 combined tables to the output folder (`pandamap_batch` unless `--outdir` is
@@ -1232,7 +1236,7 @@ structure allows, angles:
 Also detected: cation–π, π–cation, carbon–π, donor–π, amide–π and alkyl–π
 contacts.
 
-**Which contacts are reported.**
+**🔎 Which contacts are reported.**
 
 - *Hydrogen bonds, halogen bonds, metal coordination and covalent bonds* are
   reported per atom pair, so a residue can make more than one.
@@ -1242,18 +1246,18 @@ contacts.
   only, and a carbon–carbon pair is reported under the most specific class that
   fits: π–π stacking, then alkyl–π, then carbon–π, then hydrophobic.
 
-**Metal ions.** A metal counts as a ligand interaction only when it is within
+**🧲 Metal ions.** A metal counts as a ligand interaction only when it is within
 3 Å of a ligand atom, that is, when it bridges ligand and protein.
 
-**Solvent accessibility.** DSSP is used when installed; otherwise a built-in
+**💧 Solvent accessibility.** DSSP is used when installed; otherwise a built-in
 geometric estimate. The result is the same on every run of the same file.
 
-**Ligand drawing.** Structure files do not store bond orders, so double bonds
+**✏️ Ligand drawing.** Structure files do not store bond orders, so double bonds
 and aromatic rings are inferred from the 3D geometry. With RDKit installed the
 2D layout comes from RDKit; without it the 3D pose is projected and tidied so
 atoms do not overlap.
 
-### Hydrogen-bond geometry
+### 🔗 Hydrogen-bond geometry
 
 - **Explicit hydrogens present:** the true D–H···A angle is measured and must
   exceed **100°** (PLIP's `HBOND_DON_ANGLE_MIN`).
@@ -1264,7 +1268,7 @@ atoms do not overlap.
 Each detected bond records `angle` and `angle_source` (`explicit_H` or
 `heavy_atom`).
 
-### Halogen bonds and fluorine
+### ⚗️ Halogen bonds and fluorine
 
 All four halogens — **F, Cl, Br and I** — are reported by default, matching
 PLIP. Organic fluorine has a negligible σ-hole and is not a halogen-bond donor
