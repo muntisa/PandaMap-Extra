@@ -9,7 +9,7 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="License: MIT"></a>
   <a href=".opencode/agents/pandamap-extra.md"><img src="https://img.shields.io/badge/AI%20agent-ready-blueviolet" alt="AI agent ready"></a>
   <a href="https://github.com/pritampanda15/PandaMap"><img src="https://img.shields.io/badge/based%20on-PandaMap%204.15.0-informational" alt="Based on PandaMap 4.15.0"></a>
-    <a href="https://doi.org/10.5281/zenodo.25570665"><img src="https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25570665-blue" alt="DOI: 10.5281/zenodo.25570665"></a>
+    <a href="https://doi.org/10.5281/zenodo.25570664"><img src="https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25570664-blue" alt="DOI: 10.5281/zenodo.25570664"></a>
 </p>
 
 > **PandaMap-Extra** is an extension of
@@ -1323,6 +1323,8 @@ PandaMap-Extra, please cite **PandaMap-Extra** as well.
   author = {Munteanu, Cristian R.},
   title  = {PandaMap-Extra},
   year   = {2026},
+  doi    = {10.5281/zenodo.25570664},
+  orcid  = {0000-0002-5628-2268},
   url    = {https://github.com/muntisa/PandaMap-Extra},
   note   = {Modification of the original PandaMap,
             https://github.com/pritampanda15/PandaMap}
