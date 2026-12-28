@@ -52,7 +52,7 @@ the command line or from Python.
 - [🎨 The core diagrams](#the-core-diagrams)
 - [📝 Text report and automated interpretation summary](#text-report-and-automated-interpretation-summary)
 - [🔤 One-letter amino-acid notation](#one-letter-amino-acid-notation)
-- [🧬 Three-ligand sequence-track comparison](#three-ligand-sequence-track-comparison)
+- [🧬 Sequence-track comparison (two or three ligands)](#sequence-track-comparison-two-or-three-ligands)
 - [🖼️ Rendering PyMOL interaction scenes](#rendering-pymol-interaction-scenes)
 - [🩹 PDBQT reader fix and ligand display names](#pdbqt-reader-fix-and-ligand-display-names)
 - [📁 Modified files in PandaMap-Extra](#modified-files-in-pandamap-extra)
@@ -64,6 +64,7 @@ the command line or from Python.
 - [🧮 Interaction score](#interaction-score)
 - [🛠️ Troubleshooting](#troubleshooting)
 - [📚 Citation](#citation)
+- [🤝 Acknowledgments](#acknowledgments)
 - [⚖️ License](#license)
 
 ---
@@ -145,6 +146,11 @@ Run from the project root with the local interpreter:
 # Three-ligand sequence-track comparison for L1, L2 and L3
 .\.venv\Scripts\python.exe Extra\sequence_track_compare.py example\L1.pdbqt example\L2.pdbqt example\L3.pdbqt `
     --receptor example\VDR.pdbqt --outdir example\sequence_compare_VDR_L1_L2_L3
+
+# Two-ligand comparison with three-letter residue labels (VDR + L1 / L2)
+.\.venv\Scripts\python.exe Extra\sequence_track_compare.py example\L1.pdbqt example\L2.pdbqt `
+    --receptor example\VDR.pdbqt --notation three-letter `
+    --outdir example\sequence_compare_VDR_L1_L2
 ```
 
 `--compare` needs a fully merged complex. `generate_all.bat` builds it from the
@@ -217,7 +223,9 @@ interpretation summaries into `example\test_skill`.
   from the upstream URL, so the PDBQT reader fix and the one-letter notation are
   preserved.
 - `generate_all.bat` deletes the previous `pandamap_oneletter*` folders in
-  `example\` before writing new ones.
+  `example\` before writing new ones; the three-letter variant
+  [`generate_all_three-letter.bat`](generate_all_three-letter.bat) does the same
+  for `pandamap_threeletter*`.
 - The same instructions work without OpenCode: follow
   [Installation](#installation) and [Reproducing everything](#reproducing-everything)
   manually.
@@ -379,7 +387,11 @@ New flag in PandaMap-Extra:
 --residue-notation {three-letter,one-letter}
 ```
 
-- Default is `three-letter`: output is identical to unmodified PandaMap.
+- Default is `three-letter`: output is identical to unmodified PandaMap. To
+  generate the whole 14-step output set with three-letter labels, use
+  [`generate_all_three-letter.bat`](generate_all_three-letter.bat), which writes
+  to `pandamap_threeletter*` folders (see
+  [Reproducing everything](#reproducing-everything)).
 - `one-letter` renders residue labels as **`Y295`** instead of `TYR 295` — the
   one-letter code directly followed by the number, with no chain suffix.
 - Only **human-facing display strings** change. Input files, ligand names
@@ -411,10 +423,10 @@ by type, contact distances, the residue profile and the score contribution.
 
 ---
 
-## Three-ligand sequence-track comparison
+## 🧬 Sequence-track comparison (two or three ligands)
 
 [`Extra/sequence_track_compare.py`](Extra/sequence_track_compare.py) compares
-the interactions of **three ligands docked into the same receptor**. For each
+the interactions of **two or more ligands docked into the same receptor**. For each
 ligand it runs PandaMap's `HybridProtLigMapper` + `detect_interactions()`
 (PandaMap is only imported — nothing in it is modified), writes the contacts as
 CSV, and draws a single figure with **one shared protein-sequence row** and
@@ -435,6 +447,8 @@ Optional flags:
 | `--receptor` | `receptor.pdbqt` | Receptor PDBQT/PDB file |
 | `--pose` | `1` | 1-based pose analysed in each ligand file |
 | `--outdir` | `sequence_compare_<ligand names>` | Output folder |
+| `--notation` | `three-letter` | Label style for the rotated residue labels: `three-letter` (`PRO 312`) or `one-letter` (`P312`); the shared sequence row always uses one-letter amino-acid characters |
+| `--figure` | auto | Output PNG filename; by default `<receptor>_<ligand1>_<ligand2>_interactions_sequence.png` for two ligands, `sequence_track_comparison.png` for three or more |
 | `--dpi` | `300` | Figure resolution |
 | `--title` | auto | Override the figure title |
 
@@ -468,6 +482,31 @@ Because PandaMap's default palette reuses a few colours (for example carbon–π
 and hydrophobic are both gray), the script resolves duplicates so every
 interaction type has a distinct colour. The CSVs are written as UTF-8 with BOM
 so Excel shows `π`/`–` correctly (pandas reads them normally too).
+
+### Comparing two ligands with three-letter labels
+
+Pass just two ligand files for a two-row comparison; `--notation three-letter`
+(the default) prints three-letter residue names above the shared one-letter
+sequence row:
+
+```powershell
+.\.venv\Scripts\python.exe Extra\sequence_track_compare.py example\L1.pdbqt example\L2.pdbqt `
+    --receptor example\VDR.pdbqt --notation three-letter `
+    --outdir example\sequence_compare_VDR_L1_L2
+```
+
+<p align="center">
+  <a href="example/sequence_compare_VDR_L1_L2/VDR_L1_L2_interactions_sequence.png"><img src="example/sequence_compare_VDR_L1_L2/VDR_L1_L2_interactions_sequence.png" alt="Two-ligand sequence-track comparison for VDR with ligands L1 and L2, three-letter labels" width="860"></a>
+  <br>
+  <sub><b>Two-ligand sequence-track comparison</b> (<code>VDR.pdbqt</code> with <code>L1</code> and <code>L2</code>, pose 1): three-letter contact labels (<code>PHE 153</code>, <code>TYR 236</code>, <code>PRO 312</code>, <code>LYS 315</code>, <code>PHE 316</code>, <code>LEU 393</code>) over a one-letter sequence row. L1 makes 5 contacts on 4 residues; L2 makes 2 contacts on 2 residues. Use <code>--notation one-letter</code> for <code>P312</code>-style labels, or <code>--figure NAME.png</code> for a different filename.</sub>
+</p>
+
+The output folder
+[`example/sequence_compare_VDR_L1_L2/`](example/sequence_compare_VDR_L1_L2)
+contains [`L1_interactions.csv`](example/sequence_compare_VDR_L1_L2/L1_interactions.csv),
+[`L2_interactions.csv`](example/sequence_compare_VDR_L1_L2/L2_interactions.csv),
+[`all_ligands_interactions.csv`](example/sequence_compare_VDR_L1_L2/all_ligands_interactions.csv)
+and [`VDR_L1_L2_interactions_sequence.png`](example/sequence_compare_VDR_L1_L2/VDR_L1_L2_interactions_sequence.png).
 
 ### 🧰 Ready-made BAT for the VDR example
 
@@ -904,7 +943,15 @@ are the companion pages. The GIFs are generated with Pillow, so no
 <p align="center">
   <a href="example/sequence_compare_VDR_L1_L2_L3/sequence_track_comparison.png"><img src="example/sequence_compare_VDR_L1_L2_L3/sequence_track_comparison.png" alt="Sequence-track comparison for VDR with ligands L1, L2 and L3" width="860"></a>
   <br>
-  <sub><b>Three-ligand sequence comparison</b> (<code>Extra\sequence_track_compare.py</code>): one shared VDR sequence row and one interaction row per ligand. L1, L2 and L3 make 5, 2 and 3 contacts on 4, 2 and 3 residues. Full CSVs are in <a href="example/sequence_compare_VDR_L1_L2_L3">sequence_compare_VDR_L1_L2_L3</a>; see <a href="#three-ligand-sequence-track-comparison">the dedicated section</a> for the script options.</sub>
+  <sub><b>Three-ligand sequence comparison</b> (<code>Extra\sequence_track_compare.py</code>): one shared VDR sequence row and one interaction row per ligand. L1, L2 and L3 make 5, 2 and 3 contacts on 4, 2 and 3 residues. Full CSVs are in <a href="example/sequence_compare_VDR_L1_L2_L3">sequence_compare_VDR_L1_L2_L3</a>; see <a href="#sequence-track-comparison-two-or-three-ligands">the dedicated section</a> for the script options.</sub>
+</p>
+
+### 🧬 Two-ligand sequence comparison (VDR + L1 / L2, three-letter labels)
+
+<p align="center">
+  <a href="example/sequence_compare_VDR_L1_L2/VDR_L1_L2_interactions_sequence.png"><img src="example/sequence_compare_VDR_L1_L2/VDR_L1_L2_interactions_sequence.png" alt="Two-ligand sequence-track comparison for VDR with ligands L1 and L2, three-letter labels" width="860"></a>
+  <br>
+  <sub><b>Two-ligand sequence comparison</b> (<code>Extra\sequence_track_compare.py</code> with two ligand files and <code>--notation three-letter</code>): three-letter contact labels over a one-letter shared sequence row. Full CSVs and the figure are in <a href="example/sequence_compare_VDR_L1_L2">sequence_compare_VDR_L1_L2</a>.</sub>
 </p>
 
 ---
@@ -969,6 +1016,40 @@ Pose  Ligand  Atoms   Docking score
 3     L1      29      -7.39 kcal/mol
 4     L1      29      -7.38 kcal/mol
 ```
+
+### Three-letter output set: `generate_all_three-letter.bat`
+
+[`generate_all_three-letter.bat`](generate_all_three-letter.bat) runs the same 14
+steps with `NOTATION=three-letter`, so residue labels keep their three-letter
+names (`TYR 295` instead of `Y295`), and writes every output into
+`pandamap_threeletter*` folders instead of `pandamap_oneletter*`:
+
+```bat
+generate_all_three-letter.bat [receptor.pdbqt] [ligand_poses.pdbqt] [comparison_ligand.pdbqt]
+```
+
+It takes the same arguments and editable variables as `generate_all.bat`
+(`NOTATION=three-letter`, `JOURNAL=nature`, `COMPARE_POSE=1`) and defaults to
+`example\VDR.pdbqt`, `L1.pdbqt` and `L2.pdbqt`. Its 14 output folders are the
+same ones listed above with `oneletter` replaced by `threeletter`:
+
+```
+pandamap_threeletter\               pandamap_threeletter_extra\
+pandamap_threeletter_section_atlas\ pandamap_threeletter_difference\
+pandamap_threeletter_3d\            pandamap_threeletter_cinema\
+pandamap_threeletter_campaign\      pandamap_threeletter_biophys\
+pandamap_threeletter_energy\        pandamap_threeletter_medchem\
+pandamap_threeletter_movies\        pandamap_threeletter_publication\
+pandamap_threeletter_exports\       pandamap_threeletter_styles\
+```
+
+Before writing, it deletes the previous `pandamap_threeletter*` folders (the
+`pandamap_oneletter*` folders are left untouched), and at the end it passes
+those 14 folders explicitly to `Extra\summarize_interpretation.py`, whose
+default without arguments is `pandamap_oneletter*`. Like `generate_all.bat`, it
+writes `pandamap_pose_list.txt`, `pandamap_interpretation_summary.txt` and the
+merged comparison complex (`L2.pdb`) in the working directory, so use a
+different working folder if you want to keep both runs' shared files.
 
 ---
 
@@ -1332,7 +1413,7 @@ same number (also under the old key `dG_estimated`).
 ## Citation
 
 If you use PandaMap in your research, please cite the upstream work. If you use
-the extra scripts, summaries or three-ligand comparison added in
+the extra scripts, summaries or sequence-track comparison added in
 PandaMap-Extra, please cite **PandaMap-Extra** as well.
 
 ```bibtex
@@ -1358,6 +1439,54 @@ PandaMap-Extra, please cite **PandaMap-Extra** as well.
             https://github.com/pritampanda15/PandaMap}
 }
 ```
+
+---
+
+## 🤝 Acknowledgments
+
+### Programmer
+
+- **Prof. Dr. Cristian R. Munteanu** — RNASA, CITIC, University of A Coruña,
+  Spain · [ORCID: 0000-0002-5628-2268](https://orcid.org/0000-0002-5628-2268)
+
+### Collaborators
+
+- **Alejandro Pazos García** — PhD candidate at RNASA, CITIC, Computer Science
+  Faculty, University of A Coruña (UDC), Spain
+- **Dr. Iria Gómez-Touriño** — Professor at the University of Santiago de
+  Compostela and PI of the
+  [Immunity and Small Molecules Lab](https://cimus.usc.gal/es/grupo/immunity-and-small-molecules);
+  affiliations: Centre for Research in Molecular Medicine and Chronic Diseases
+  (CiMUS), University of Santiago de Compostela, and Santiago Health Research
+  Institute Foundation (IDIS), Spain ·
+  [ORCID: 0000-0001-6594-6110](https://orcid.org/0000-0001-6594-6110)
+- **Lucía Mosquera Ferreiro** — PhD candidate at the Immunity and Small Molecules
+  Lab; CiMUS, University of Santiago de Compostela and IDIS, Spain ·
+  [ORCID: 0009-0009-6175-0829](https://orcid.org/0009-0009-6175-0829)
+- **Ana Ramírez Iglesias** — PhD candidate at the Immunity and Small Molecules
+  Lab; CiMUS, University of Santiago de Compostela and IDIS, Spain ·
+  [ORCID: 0009-0002-9535-8138](https://orcid.org/0009-0002-9535-8138)
+
+### Projects
+
+PandaMap-Extra has been developed in the context of the following research
+projects:
+
+- **AMANTE-AI-Dock** — *Analyzing, Modelling and Testing the Chemical Risk of
+  Synthetic Polymeric Materials - Artificial Intelligence-Enhanced Molecular
+  Docking for Screening*. Proyectos de Generación de Conocimiento, Convocatoria
+  2025 ([AEI call](https://www.aei.gob.es/convocatorias/buscador-convocatorias/proyectos-generacion-conocimiento-actuaciones-formacion-0/publicaciones)).
+  IP: Cristian R. Munteanu
+  ([ORCID: 0000-0002-5628-2268](https://orcid.org/0000-0002-5628-2268)).
+- **IMBIODIA** (`P225RT0026`) — *Red Iberoamericana de Multiómica e Inteligencia
+  Artificial para la Identificación de Biomarcadores de Riesgo en Obesidad y
+  Diabetes*.
+  [CYTED – REDES](https://www.cyted.org/conteudo.php?idm=248&id_rede=589).
+  Supervisor of the UDC group in the network: Cristian R. Munteanu.
+- **Examining the role of self-metabolites as autoantigens in Type 1 Diabetes** —
+  funded by [Breakthrough T1D](https://www.breakthrought1d.org/es/grants/spain/la-coruna/examining-the-role-of-self-metabolites-as-autoantigens-in-type-1-diabetes-self-mait1d/)
+  (formerly JDRF, USA). IP: Prof. Iria Gómez-Touriño, CiMUS, Universidade de
+  Santiago de Compostela; collaborator: Cristian R. Munteanu, RNASA, CITIC, UDC.
 
 ## License
 

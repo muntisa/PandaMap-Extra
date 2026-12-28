@@ -1,13 +1,13 @@
 #!/usr/bin/env python
 r"""
-Sequence-track comparison of three ligands docked into the same receptor.
+Sequence-track comparison of two or more ligands docked into the same receptor.
 
 For each ligand PDBQT file the contacts with the receptor are detected with
 PandaMap's ``HybridProtLigMapper`` (pose 1 by default).  The script then writes
 
 * one CSV per ligand with every receptor contact, plus a combined CSV, and
 * a single "Sequence track" figure: one shared protein-sequence row with the
-  interactions of the three ligands as separate rows underneath, so shared and
+  interactions of each ligand as a separate row underneath, so shared and
   ligand-specific binding residues can be compared at a glance.
 
 PandaMap itself is only imported and used -- nothing in it is modified.
@@ -15,10 +15,11 @@ PandaMap itself is only imported and used -- nothing in it is modified.
 Usage (local virtual environment, from the project folder):
 
     .\.venv\Scripts\python.exe Extra\sequence_track_compare.py ^
-        ligand1.pdbqt ligand2.pdbqt ligand3.pdbqt
+        ligand1.pdbqt ligand2.pdbqt --receptor receptor.pdbqt
 
 Optional flags: ``--receptor receptor.pdbqt`` (default), ``--pose N`` (default
-1), ``--outdir FOLDER``, ``--dpi 300`` and ``--title "..."``.
+1), ``--outdir FOLDER``, ``--notation {three-letter,one-letter}`` (default
+three-letter), ``--figure FILE``, ``--dpi 300`` and ``--title "..."``.
 """
 import argparse
 import csv
@@ -187,9 +188,22 @@ def _themed(c):
                            'figure.facecolor': c['paper']})
 
 
+def residue_label(resname, resnum, notation):
+    """Rotated label above a contact: 'PRO 312' or 'P312'."""
+    name = str(resname).strip()
+    if notation == 'one-letter' and one_letter(name) != 'X':
+        return f"{one_letter(name)}{resnum}"
+    return f"{name} {resnum}"
+
+
 def draw_sequence_comparison(mappers, names, scores, output_file,
-                             title='Sequence track', dpi=300, theme=None):
-    """Shared sequence row + one interaction row per ligand.  Returns the path."""
+                             title='Sequence track', dpi=300, theme=None,
+                             notation='three-letter'):
+    """Shared sequence row + one interaction row per ligand.  Returns the path.
+
+    The shared sequence row always uses one-letter amino-acid characters; the
+    rotated labels over contacting residues follow ``notation``.
+    """
     c = colours(theme)
     colour_of = interaction_colours(c)
     seq = collect_sequence(mappers)
@@ -208,7 +222,8 @@ def draw_sequence_comparison(mappers, names, scores, output_file,
     row_gap = 0.55 + stack_h
     first_y = -1.05 - stack_h
     last_y = first_y - (len(mappers) - 1) * row_gap
-    y_min, y_max = last_y - 0.9, 1.7
+    three = notation != 'one-letter'
+    y_min, y_max = last_y - 0.9, 2.3 if three else 1.7
     height_units = y_max - y_min
 
     unit = 0.22
@@ -241,7 +256,7 @@ def draw_sequence_comparison(mappers, names, scores, output_file,
                 if (chain, n) not in xpos:
                     continue
                 ax.text(xpos[(chain, n)], 0.55,
-                        f"{one_letter(seq[chain].get(n, 'X'))}{n}",
+                        residue_label(seq[chain].get(n, 'X'), n, notation),
                         rotation=90, ha='center', va='bottom', fontsize=8.5,
                         color=c['text'])
 
@@ -254,7 +269,8 @@ def draw_sequence_comparison(mappers, names, scores, output_file,
         # chain labels only when the receptor has more than one chain
         if len(spans) > 1:
             for chain, start, _end in spans:
-                ax.text(start, 1.25, f"Chain {chain.strip() or '·'}", ha='left',
+                ax.text(start, 1.85 if three else 1.25,
+                        f"Chain {chain.strip() or '·'}", ha='left',
                         va='center', fontsize=9, color=c['muted'], fontweight='bold')
 
         # ---- one interaction row per ligand --------------------------------
@@ -304,22 +320,31 @@ def draw_sequence_comparison(mappers, names, scores, output_file,
 # --------------------------------------------------------------------------- #
 def main(argv=None):
     parser = argparse.ArgumentParser(
-        description='Compare the sequence-track interactions of three ligands '
+        description='Compare the sequence-track interactions of two or more ligands '
                     'docked into the same receptor (pose 1 by default).')
-    parser.add_argument('ligand1', help='first ligand PDBQT file')
-    parser.add_argument('ligand2', help='second ligand PDBQT file')
-    parser.add_argument('ligand3', help='third ligand PDBQT file')
+    parser.add_argument('ligands', nargs='+', help='ligand PDBQT/PDB files (at least two)')
     parser.add_argument('--receptor', default='receptor.pdbqt',
                         help='receptor PDBQT/PDB file (default: receptor.pdbqt)')
     parser.add_argument('--pose', type=int, default=1,
                         help='ligand pose to analyse, 1-based (default: 1)')
     parser.add_argument('--outdir', default=None,
                         help='output folder (default: sequence_compare_<ligands>)')
+    parser.add_argument('--notation', choices=('three-letter', 'one-letter'),
+                        default='three-letter',
+                        help='residue label style for rotated contact labels '
+                             '(default: three-letter); the shared sequence row '
+                             'always uses one-letter characters')
+    parser.add_argument('--figure', default=None,
+                        help='output PNG filename (default: '
+                             '<receptor>_<ligand1>_<ligand2>_interactions_sequence.png '
+                             'for two ligands, sequence_track_comparison.png otherwise)')
     parser.add_argument('--dpi', type=int, default=300, help='figure resolution (default: 300)')
     parser.add_argument('--title', default=None, help='override the figure title')
     args = parser.parse_args(argv)
 
-    ligands = [args.ligand1, args.ligand2, args.ligand3]
+    ligands = args.ligands
+    if len(ligands) < 2:
+        parser.error('at least two ligand files are required')
     if not os.path.isfile(args.receptor):
         parser.error(f"receptor file not found: {args.receptor}")
     for path in ligands:
@@ -354,8 +379,15 @@ def main(argv=None):
 
     receptor_name = os.path.splitext(os.path.basename(args.receptor))[0]
     title = args.title or 'Sequence track: ' + ' · '.join([receptor_name] + names)
-    png = os.path.join(outdir, 'sequence_track_comparison.png')
-    draw_sequence_comparison(mappers, names, scores, png, title=title, dpi=args.dpi)
+    if args.figure:
+        png = (os.path.join(outdir, args.figure)
+               if not os.path.dirname(args.figure) else args.figure)
+    elif len(ligands) == 2:
+        png = os.path.join(outdir, f"{receptor_name}_{names[0]}_{names[1]}_interactions_sequence.png")
+    else:
+        png = os.path.join(outdir, 'sequence_track_comparison.png')
+    draw_sequence_comparison(mappers, names, scores, png, title=title, dpi=args.dpi,
+                             notation=args.notation)
     print(f"figure -> {png}")
     return 0
 
