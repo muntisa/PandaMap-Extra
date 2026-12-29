@@ -611,29 +611,24 @@ More examples:
 
 ## PDBQT reader fix and ligand display names
 
-### 🩹 Vina/GNINA PDBQT atom-name collision (`structure_io.py`)
+### 🩹 Vina/GNINA PDBQT reader fixes (`structure_io.py`)
 
-Vina/GNINA-style PDBQT files often write a **bare element symbol** as every
-atom name (columns 13–16 are ` C  `, ` O  ` or ` H  ` for all atoms). BioPython
-silently discards atoms whose names repeat inside one residue, so a 29-atom
-ligand was parsed as only **3 atoms** (one C, one O, one H) and PandaMap reported
-`0 interactions detected` with empty diagrams. PandaMap's later
-`_make_unique_atom_names()` ran *after* parsing and was therefore too late.
+Vina/GNINA-style PDBQT files often repeat bare element symbols as atom names
+and mix `HETATM` and `ATOM` records inside one ligand residue. BioPython
+silently drops repeated atom names and splits mixed-record residues in two,
+truncating the ligand.
 
-The fix in [`PandaMap/src/pandamap/structure_io.py`](PandaMap/src/pandamap/structure_io.py):
+The fixes in [`PandaMap/src/pandamap/structure_io.py`](PandaMap/src/pandamap/structure_io.py):
 
-1. a helper renames only colliding atom names inside a residue, using the
-   element plus the PDBQT serial number (`C`, `C2`, `C3`, …);
-2. `parse_pdbqt()` calls it on every converted atom line, resets the registry at
-   each `MODEL`, and no longer leaks `ENDROOT` / `ENDBRANCH` / `TER` / `END`
-   records into the temporary PDB (they previously produced
-   `Ignoring unrecognized record 'ENDROO'` warnings);
-3. the patched package is reinstalled into the venv.
-
-After the fix a pose contains all **29 atoms** instead of 3, and the VDR + L1
-analysis detects its 5 contacts normally. A second dataset with the same
-generic atom names reproduced the same symptom and the same fix, confirming it
-was systematic for this style of Vina output rather than dataset-specific.
+1. `_unique_pdbqt_atom_name()` renames colliding atom names within a residue to
+   `<element><serial>` (with a numeric suffix if needed), with the used-name set
+   cleared at each `MODEL`.
+2. `parse_pdbqt()` promotes `ATOM` lines to `HETATM` when their residue also has
+   `HETATM` lines, so mixed record types stay in one residue.
+3. `parse_pdbqt()` drops `ENDROOT` / `ENDBRANCH` / `TER` / `END` records from the
+   temporary PDB (previously causing `Ignoring unrecognized record 'ENDROO'`
+   warnings).
+4. the patched package is reinstalled into the venv.
 
 ### 🏷️ Ligand display names
 
@@ -702,7 +697,7 @@ These are **not** part of the one-letter feature:
 | File | Change |
 |---|---|
 | `confidence_map.py`, `escape_tunnel.py`, `esp_map.py`, `fragment_merge.py`, `metallo_map.py`, `pocket_strata.py`, `wiring_diagram.py` | Ligand display-name changes (file name instead of generic `LIG`/`UNL`) |
-| `structure_io.py` | PDBQT atom-name uniquing (the reader fix above) |
+| `structure_io.py` | PDBQT atom-name uniquing and mixed `ATOM`/`HETATM` normalization (the reader fixes above) |
 
 A few of the 20 one-letter files (for example `core.py`, `pub_figure.py`,
 `report_figure.py`) also contain some of these ligand-name edits mixed in.
@@ -1388,9 +1383,10 @@ same number (also under the old key `dG_estimated`).
 ## Troubleshooting
 
 - **"0 interactions detected" / only a few ligand atoms parsed from a PDBQT**:
-  this is the Vina/GNINA atom-name collision described
-  [above](#pdbqt-reader-fix-and-ligand-display-names). Make sure you are running
-  the patched `PandaMap/` clone (`pip install --force-reinstall --no-deps .\PandaMap`).
+  this is the Vina/GNINA duplicate atom names or mixed `ATOM`/`HETATM` records
+  described [above](#pdbqt-reader-fix-and-ligand-display-names). Make sure you are
+  running the patched `PandaMap/` clone
+  (`pip install --force-reinstall --no-deps .\PandaMap`).
 - **"Ligand 'XXX' not found"**: the message lists the ligands in the file; or run
   `--list-ligands`.
 - **"No ligand (HETATM) found"**: the ligand must be stored as HETATM records.

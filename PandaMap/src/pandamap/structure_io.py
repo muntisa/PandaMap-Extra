@@ -580,13 +580,29 @@ def parse_pdbqt(pdbqt_file):
     temp_pdb_path = temp_pdb.name
     temp_pdb.close()
 
+    with open(pdbqt_file, 'r', encoding='utf-8', errors='replace') as f_pdbqt:
+        raw_lines = f_pdbqt.readlines()
+
+    # AutoDock/Vina PDBQT files use HETATM for heavy ligand atoms but ATOM for
+    # polar hydrogens in the *same* ligand residue.  Bio.PDB.PDBParser includes
+    # the ATOM/HETATM flag in its residue key, so mixed records silently split
+    # one ligand into two residues (only the HETATM half is then analysed).
+    # Collect residue keys that have HETATM records, then promote ATOM records
+    # belonging to those same residues to HETATM before parsing.
+    het_res_keys = set()
+    for line in raw_lines:
+        if line.startswith('HETATM') and len(line) >= 27:
+            het_res_keys.add((line[21:27], line[17:20].strip()))
+
     used_names = set()
-    with open(pdbqt_file, 'r', encoding='utf-8', errors='replace') as f_pdbqt, \
-            open(temp_pdb_path, 'w', encoding='utf-8') as f_pdb:
-        for line in f_pdbqt:
+    with open(temp_pdb_path, 'w', encoding='utf-8') as f_pdb:
+        for line in raw_lines:
             if line.startswith('MODEL'):
                 used_names.clear()
             if line.startswith(('ATOM', 'HETATM')):
+                if (line.startswith('ATOM') and len(line) >= 27
+                        and (line[21:27], line[17:20].strip()) in het_res_keys):
+                    line = 'HETATM' + line[6:]
                 converted = _pdbqt_line_to_pdb(line)
                 if converted is not None:
                     f_pdb.write(_unique_pdbqt_atom_name(converted, used_names))
