@@ -9,6 +9,7 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="License: MIT"></a>
   <a href=".opencode/agents/pandamap-extra.md"><img src="https://img.shields.io/badge/AI%20agent-ready-blueviolet" alt="AI agent ready"></a>
   <a href=".opencode/skills/pandamap-extra-tools/SKILL.md"><img src="https://img.shields.io/badge/OpenCode%20skill-Extra%20tools-9c6ade" alt="OpenCode skill: Extra tools"></a>
+  <a href="#web-app"><img src="https://img.shields.io/badge/web%20app-local%20UI-0f766e" alt="Web app: local UI"></a>
   <a href="https://github.com/pritampanda15/PandaMap"><img src="https://img.shields.io/badge/based%20on-PandaMap%204.15.0-informational" alt="Based on PandaMap 4.15.0"></a>
     <a href="https://doi.org/10.5281/zenodo.25570664"><img src="https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25570664-blue" alt="DOI: 10.5281/zenodo.25570664"></a>
 </p>
@@ -19,9 +20,10 @@
 > PDBQT reader fix**, **ligand display names taken from the file name**,
 > **automated interpretation summaries**, a **three-ligand sequence-track
 > comparison** and **headless PyMOL scene rendering**. Everything runs with the
-> local `.venv`. It also ships a local **OpenCode AI agent** and a **project
-> skill**, so an AI assistant can install the bundled patched version,
-> regenerate the documented examples, and run or customize the `Extra/`
+> local `.venv`. It also ships a local **OpenCode AI agent**, a **project
+> skill** and a **local web app** ([🌐 Web app](#web-app)), so an AI assistant
+> can install the bundled patched version, regenerate the documented
+> examples, and run or customize the `Extra/`
 > helper scripts on request.
 >
 > The worked example is the vitamin D receptor **`VDR.pdbqt`** with the three
@@ -29,9 +31,7 @@
 > [`example/`](example/).
 
 > **💡 Development note:** the PandaMap-Extra extension in this repository was
-> created with [OpenCode](https://opencode.ai) using the
-> [SubQ Savant 1.4 Free](https://opencode.ai/data/subquadratic/subq-savant-1-4)
-> and [Hy4.1 flash Free](https://opencode.ai/data/tencent/hy4-1-flash) models.
+> created with [OpenCode](https://opencode.ai) using the free models.
 
 PandaMap reads a protein–ligand complex (PDB, mmCIF or PDBQT) — or a **separate
 protein receptor and docked ligand file** (`.pdbqt`, `.sdf`/`.mol` V2000 & V3000,
@@ -58,6 +58,7 @@ the command line or from Python.
 - [📁 Modified files in PandaMap-Extra](#modified-files-in-pandamap-extra)
 - [🧩 Diagram suites](#diagram-suites)
 - [▶️ Reproducing everything](#reproducing-everything)
+- [🌐 Web app](#web-app)
 - [💻 Command-line reference](#command-line-reference)
 - [🐍 Python API](#python-api)
 - [🔍 How interactions are detected](#how-interactions-are-detected)
@@ -1045,6 +1046,69 @@ default without arguments is `pandamap_oneletter*`. Like `generate_all.bat`, it
 writes `pandamap_pose_list.txt`, `pandamap_interpretation_summary.txt` and the
 merged comparison complex (`L2.pdb`) in the working directory, so use a
 different working folder if you want to keep both runs' shared files.
+
+---
+
+## 🌐 Web app
+
+**PandaMap-Extra ver. 1 — Docking interaction visualization** is a minimal
+local web app for users who do not want to type commands. It lives in
+[`pandamap_extra_app/`](pandamap_extra_app/) (`app.py`, `run_app.bat`,
+`README.md`), uses only the Python standard library under the project
+`.venv`, and does not modify any existing project file: it runs the same
+commands as `generate_all.bat` / `generate_all_three-letter.bat` plus the
+[`Extra/`](Extra) scripts, as subprocesses.
+
+Launch it from the project root:
+
+```powershell
+.\pandamap_extra_app\run_app.bat
+```
+
+This starts a server at <http://127.0.0.1:8765> and opens it in your
+browser (pass `--no-browser` or a port number to change that). The page asks
+for only four things (pose 1 is always used):
+
+| Input | Meaning |
+|---|---|
+| Working folder | Folder containing the input PDBQT files; all outputs are written there |
+| Receptor | Receptor PDBQT file |
+| Ligands 1–3 | Docked ligand PDBQT files; ligand 1 is required, 2 and 3 are optional |
+| Amino-acid notation | One-letter (e.g. `Y295`) or three-letter (e.g. `TYR 295`) |
+
+When a working folder is selected, its PDBQT files populate the receptor
+and ligand dropdown lists — with **no file preselected**, so you choose each
+one from the list (or with “Browse…”, a native Windows dialog). Once you
+press **Run calculations**, the page shows a progress bar, the list of
+commands being calculated with their status, the currently running command
+and a live log; when it finishes it simply says so. It does not list output
+files — check the working folder. Only one run at a time is allowed.
+
+What it runs, in order:
+
+1. All 14 step groups of `generate_all.bat` /
+   `generate_all_three-letter.bat` (according to the chosen notation):
+   pose list, base diagrams/report/CSV/JSON, extra diagram suites,
+   section/atlas, difference map (ligand 2 vs ligand 1, merged complex +
+   ΔΔE — skipped when only one ligand is given), 3D viewer, cinema viewer,
+   docking campaign, biophysics, energy, med-chem, movies, publication
+   plate (`nature` journal preset, as in the BAT files), validation report
+   and exports, and the dark style/QC variant.
+2. `Extra/summarize_interpretation.py` (the final BAT step).
+3. `Extra/sequence_track_compare.py` when two or three ligands are given
+   (nothing to compare with a single ligand), writing
+   `sequence_compare_<receptor>_<ligands>\` in the working folder.
+4. `Extra/render_interactions.py` on the exported PyMOL scene
+   (`--oneletter` only for one-letter notation), writing the interaction
+   and plain views to `Render_Interactions\`.
+
+Like the BAT files, a new run first deletes the previous
+`pandamap_oneletter*` / `pandamap_threeletter*` folders in the working
+folder. Packaging the app as a Windows EXE (later step) is planned with
+PyInstaller on the single-file, stdlib-only `app.py`; the frozen app would
+still invoke the project `.venv` (PandaMap CLI, PyMOL, `Extra/` scripts) as
+subprocesses. See [`pandamap_extra_app/README.md`](pandamap_extra_app/README.md)
+for details.
 
 ---
 
