@@ -424,7 +424,7 @@ by type, contact distances, the residue profile and the score contribution.
 
 ---
 
-## 🧬 Sequence-track comparison (two or three ligands)
+## Sequence-track comparison (two or three ligands)
 
 [`Extra/sequence_track_compare.py`](Extra/sequence_track_compare.py) compares
 the interactions of **two or more ligands docked into the same receptor**. For each
@@ -1049,7 +1049,7 @@ different working folder if you want to keep both runs' shared files.
 
 ---
 
-## 🌐 Web app
+## Web app
 
 **PandaMap-Extra ver. 1 — Docking interaction visualization** is a minimal
 local web app for users who do not want to type commands. It lives in
@@ -1502,7 +1502,7 @@ PandaMap-Extra, please cite **PandaMap-Extra** as well.
 
 ---
 
-## 🤝 Acknowledgments
+## Acknowledgments
 
 ### Programmer
 
