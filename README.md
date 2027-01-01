@@ -10,6 +10,7 @@
   <a href=".opencode/agents/pandamap-extra.md"><img src="https://img.shields.io/badge/AI%20agent-ready-blueviolet" alt="AI agent ready"></a>
   <a href=".opencode/skills/pandamap-extra-tools/SKILL.md"><img src="https://img.shields.io/badge/OpenCode%20skill-Extra%20tools-9c6ade" alt="OpenCode skill: Extra tools"></a>
   <a href="#web-app"><img src="https://img.shields.io/badge/web%20app-local%20UI-0f766e" alt="Web app: local UI"></a>
+  <a href="#windows-exe-app"><img src="https://img.shields.io/badge/Windows%20EXE-single%20file-0078D6" alt="Windows EXE: single file"></a>
   <a href="https://github.com/pritampanda15/PandaMap"><img src="https://img.shields.io/badge/based%20on-PandaMap%204.15.0-informational" alt="Based on PandaMap 4.15.0"></a>
     <a href="https://doi.org/10.5281/zenodo.25570664"><img src="https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25570664-blue" alt="DOI: 10.5281/zenodo.25570664"></a>
 </p>
@@ -21,7 +22,8 @@
 > **automated interpretation summaries**, a **three-ligand sequence-track
 > comparison** and **headless PyMOL scene rendering**. Everything runs with the
 > local `.venv`. It also ships a local **OpenCode AI agent**, a **project
-> skill** and a **local web app** ([🌐 Web app](#web-app)), so an AI assistant
+> skill**, a **local web app** ([Web app](#web-app)) and its **single-file
+> Windows EXE** ([Windows EXE app](#windows-exe-app)), so an AI assistant
 > can install the bundled patched version, regenerate the documented
 > examples, and run or customize the `Extra/`
 > helper scripts on request.
@@ -59,6 +61,7 @@ the command line or from Python.
 - [🧩 Diagram suites](#diagram-suites)
 - [▶️ Reproducing everything](#reproducing-everything)
 - [🌐 Web app](#web-app)
+- [🪟 Windows EXE app](#windows-exe-app)
 - [💻 Command-line reference](#command-line-reference)
 - [🐍 Python API](#python-api)
 - [🔍 How interactions are detected](#how-interactions-are-detected)
@@ -1104,11 +1107,53 @@ What it runs, in order:
 
 Like the BAT files, a new run first deletes the previous
 `pandamap_oneletter*` / `pandamap_threeletter*` folders in the working
-folder. Packaging the app as a Windows EXE (later step) is planned with
-PyInstaller on the single-file, stdlib-only `app.py`; the frozen app would
-still invoke the project `.venv` (PandaMap CLI, PyMOL, `Extra/` scripts) as
-subprocesses. See [`pandamap_extra_app/README.md`](pandamap_extra_app/README.md)
-for details.
+folder. The same app is also available as a single-file Windows EXE with
+everything bundled inside (see [Windows EXE app](#windows-exe-app) below).
+See [`pandamap_extra_app/README.md`](pandamap_extra_app/README.md) for
+details.
+
+---
+
+## Windows EXE app
+
+The web app above is also compiled into a **single-file Windows EXE**,
+`PandaMap-Extra-v1.exe`, with
+**everything inside and no external dependencies**: the web server, the
+PandaMap package and its dependencies (NumPy, Matplotlib, BioPython, …),
+the [`Extra/`](Extra) scripts and headless PyMOL are all bundled in the one
+file (≈114 MB, PyInstaller `--onefile`). No Python installation, no `.venv`
+and no project folder are needed — copy the EXE alone anywhere, double-click
+it, and it opens the same page at <http://127.0.0.1:8765> (pass
+`--no-browser` or a port number as the first argument to change that). The
+inputs and outputs are identical to the [web app](#web-app): working
+folder, receptor, 1–3 ligands, one-/three-letter notation, all results
+written to the chosen working folder.
+
+> **📥 Download:** the EXE (≈114 MB) exceeds GitHub's 100 MB per-file limit,
+> so it is **not in this repository** — download `PandaMap-Extra-v1.exe` as
+> an asset of release
+> [v1.4.0](https://github.com/muntisa/PandaMap-Extra/releases/tag/v1.4.0).
+> The source to rebuild it yourself is in
+> [`PandaMapExtraApp_EXE/`](PandaMapExtraApp_EXE/) (see below).
+
+Because it is a one-file build, the bundle is extracted to a temporary
+folder on each launch (the first start takes a few seconds), and the EXE
+re-invokes itself in hidden internal modes for each calculation step —
+`--pm-cli` (PandaMap CLI), `--pm-run` (bundled `Extra/` scripts),
+`--pm-merge` (comparison complex), `--pm-browse` (file dialogs) and `-cq`
+(headless PyMOL rendering) — so no external tool is ever called.
+
+To rebuild it (PyInstaller is installed in the project `.venv`):
+
+```powershell
+.\PandaMapExtraApp_EXE\build_exe.bat
+```
+
+The frozen-aware source is `PandaMapExtraApp_EXE/app.py` (a copy of
+`pandamap_extra_app/app.py`, which remains the non-frozen web app); see
+[`PandaMapExtraApp_EXE/README.md`](PandaMapExtraApp_EXE/README.md) for
+details. Tested standalone (EXE alone in a neutral folder, VDR + L1/L2/L3,
+one-letter): 18/18 steps, 0 failed, including the PyMOL renders.
 
 ---
 
