@@ -10,10 +10,7 @@ if not exist "%PY%" (
     exit /b 1
 )
 set "PYTHONUTF8=1"
-"%PY%" -m PyInstaller --onefile --clean --noconfirm --name PandaMap-Extra-v1 ^
-    --distpath "%~dp0" --workpath "%~dp0build\work" --specpath "%~dp0build" ^
-    --add-data "%ROOT%\Extra;Extra" --collect-all pandamap --collect-all pymol ^
-    "%~dp0app.py"
+"%PY%" -m PyInstaller --onefile --clean --noconfirm --name PandaMap-Extra-v1 --distpath "%~dp0" --workpath "%~dp0build\work" --specpath "%~dp0build" --add-data "%ROOT%\Extra;Extra" --collect-all pandamap --collect-all pymol "%~dp0app.py"
 echo.
 echo Built: %~dp0PandaMap-Extra-v1.exe
 endlocal

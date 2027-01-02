@@ -316,17 +316,17 @@ def validate(payload: dict) -> tuple[dict | None, str]:
 
     ligands_raw = [str(x).strip() for x in payload.get("ligands") or [] if str(x).strip()]
     if not ligands_raw:
-        return None, "Select at least one ligand PDBQT file."
+        return None, "Select at least one docking-output PDBQT file (Vina multi-pose)."
     if len(ligands_raw) > 3:
         return None, "Select at most three ligands."
     ligands = []
     for raw in ligands_raw:
         p = resolve(work, raw)
         if p.suffix.lower() != ".pdbqt" or not p.is_file():
-            return None, f"Ligand PDBQT not found: {p}"
+            return None, f"Docking-output PDBQT not found: {p}"
         ligands.append(p.resolve())
     if len({str(p).lower() for p in ligands}) != len(ligands):
-        return None, "Ligand files must be different from each other."
+        return None, "Docking-output files must be different from each other."
     if receptor.resolve() in ligands:
         return None, "The receptor cannot also be a ligand."
 
@@ -433,7 +433,7 @@ footer{color:var(--muted);font-size:12px;margin-top:18px}
 <header>
 <div class="eyebrow">PandaMap-Extra ver. 1</div>
 <h1>Docking interaction visualization</h1>
-<p class="sub">Receptor + 1–3 docked ligands (PDBQT, pose 1). Results are written to the working folder.</p>
+<p class="sub">Receptor + 1–3 Vina docking outputs (multi-pose PDBQT; pose 1 is analysed). Results are written to the working folder.</p>
 </header>
 
 <form id="form" class="card">
@@ -446,15 +446,15 @@ footer{color:var(--muted);font-size:12px;margin-top:18px}
 <div class="row"><select id="receptor"><option value="">— select a file —</option></select>
 <button type="button" data-browse="receptor">Browse…</button></div></div>
 
-<div class="field"><label for="lig1">Ligand 1 (PDBQT) <span class="hint">— required; this is the main ligand</span></label>
+<div class="field"><label for="lig1">Docking output ligand 1 (PDBQT) <span class="hint">— required; main docking result (pose 1 used)</span></label>
 <div class="row"><select id="lig1"><option value="">— select a file —</option></select>
 <button type="button" data-browse="lig1">Browse…</button></div></div>
 
-<div class="field"><label for="lig2">Ligand 2 (PDBQT) <span class="hint">— optional; also used for the difference map</span></label>
+<div class="field"><label for="lig2">Docking output ligand 2 (PDBQT) <span class="hint">— optional; also used for the difference map (pose 1)</span></label>
 <div class="row"><select id="lig2"><option value="">— none —</option></select>
 <button type="button" data-browse="lig2">Browse…</button></div></div>
 
-<div class="field"><label for="lig3">Ligand 3 (PDBQT) <span class="hint">— optional</span></label>
+<div class="field"><label for="lig3">Docking output ligand 3 (PDBQT) <span class="hint">— optional</span></label>
 <div class="row"><select id="lig3"><option value="">— none —</option></select>
 <button type="button" data-browse="lig3">Browse…</button></div></div>
 
@@ -480,8 +480,15 @@ footer{color:var(--muted);font-size:12px;margin-top:18px}
 <section class="card about">
 <h2>About</h2>
 <p>Created by <b>Cristian R. Munteanu</b>, RNASA, CITIC, University of A Coruña, Spain.
-Project: <a href="https://github.com/muntisa/PandaMap-Extra" target="_blank" rel="noopener">github.com/muntisa/PandaMap-Extra</a></p>
+Project: <a href="https://github.com/muntisa/PandaMap-Extra" target="_blank" rel="noopener">github.com/muntisa/PandaMap-Extra</a>.
+This tool is an extension of <a href="https://github.com/pritampanda15/PandaMap" target="_blank" rel="noopener">PandaMap v4.15.0</a>.</p>
 <p>Developed within the scientific project “AMANTE-AI-Dock — Analyzing, Modelling and Testing the Chemical Risk of Synthetic Polymeric Materials - Artificial Intelligence-Enhanced Molecular Docking for Screening. Proyectos de Generación de Conocimiento, Convocatoria 2025.”</p>
+</section>
+
+<section class="card about">
+<h2>Citation</h2>
+<p><b>Panda, Pritam Kumar (2026).</b> PandaMap: A Python Package for Comprehensive Visualization of Protein–Ligand Interaction Networks. <i>bioRxiv</i>. DOI: <a href="https://doi.org/10.64898/2026.08.06.743421" target="_blank" rel="noopener">10.64898/2026.08.06.743421</a> · <a href="https://www.biorxiv.org/content/early/2026/08/09/2026.08.06.743421" target="_blank" rel="noopener">biorxiv.org</a></p>
+<p><b>Munteanu, Cristian R. (2026).</b> PandaMap-Extra. Zenodo. DOI: <a href="https://doi.org/10.5281/zenodo.25570664" target="_blank" rel="noopener">10.5281/zenodo.25570664</a> · ORCID: <a href="https://orcid.org/0000-0002-5628-2268" target="_blank" rel="noopener">0000-0002-5628-2268</a> · <a href="https://github.com/muntisa/PandaMap-Extra" target="_blank" rel="noopener">github.com/muntisa/PandaMap-Extra</a> (modification of the original <a href="https://github.com/pritampanda15/PandaMap" target="_blank" rel="noopener">PandaMap</a>)</p>
 </section>
 
 <footer>Runs the full PandaMap-Extra workflow (pose 1): all diagrams, reports, exports, interpretation summaries,
