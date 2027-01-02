@@ -1579,10 +1579,12 @@ projects:
 
 - **AMANTE-AI-Dock** — *Analyzing, Modelling and Testing the Chemical Risk of
   Synthetic Polymeric Materials - Artificial Intelligence-Enhanced Molecular
-  Docking for Screening*. Proyectos de Generación de Conocimiento, Convocatoria
-  2025 ([AEI call](https://www.aei.gob.es/convocatorias/buscador-convocatorias/proyectos-generacion-conocimiento-actuaciones-formacion-0/publicaciones)).
+  Docking for Screening* (PID2025-175746OB-C32). Proyectos de Generación de
+  Conocimiento, Convocatoria 2025 ([AEI call](https://www.aei.gob.es/convocatorias/buscador-convocatorias/proyectos-generacion-conocimiento-actuaciones-formacion-0/publicaciones)).
   IP: Cristian R. Munteanu
   ([ORCID: 0000-0002-5628-2268](https://orcid.org/0000-0002-5628-2268)).
+- **Grant ED431C 2026/56** (Competitive Reference Groups, GRC), funded by
+  Xunta de Galicia (Spain).
 - **IMBIODIA** (`P225RT0026`) — *Red Iberoamericana de Multiómica e Inteligencia
   Artificial para la Identificación de Biomarcadores de Riesgo en Obesidad y
   Diabetes*.
